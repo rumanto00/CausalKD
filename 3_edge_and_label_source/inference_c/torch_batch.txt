@@ -1,0 +1,24 @@
+TORCH cell_teacher 1 median_ns 5840.0 [5840.0, 5795.0, 5859.5]
+TORCH cell_teacher 8 median_ns 9347.0 [9289.0, 9476.5, 9347.0]
+TORCH cell_teacher 64 median_ns 27272.0 [27272.0, 27205.5, 27318.5]
+TORCH cell_teacher 512 median_ns 174447.0 [175910.0, 174447.0, 173160.5]
+TORCH cell_student 1 median_ns 5227.0 [5048.0, 5227.0, 5251.0]
+TORCH cell_student 8 median_ns 5599.0 [5652.0, 5599.0, 5538.0]
+TORCH cell_student 64 median_ns 6731.0 [6731.0, 6676.0, 6870.5]
+TORCH cell_student 512 median_ns 14570.0 [14518.0, 14684.5, 14570.0]
+TORCH edge_teacher 1 median_ns 5744.0 [5821.0, 5744.0, 5664.5]
+TORCH edge_teacher 8 median_ns 8777.0 [8777.0, 8782.0, 8776.0]
+TORCH edge_teacher 64 median_ns 25933.5 [25933.5, 25881.0, 26727.0]
+TORCH edge_teacher 512 median_ns 163621.5 [163914.5, 163621.5, 160210.5]
+TORCH edge_student 1 median_ns 5114.0 [5114.0, 5150.5, 5068.0]
+TORCH edge_student 8 median_ns 5944.0 [5999.0, 5944.0, 5779.0]
+TORCH edge_student 64 median_ns 7563.0 [7563.0, 7565.0, 7554.5]
+TORCH edge_student 512 median_ns 18616.0 [18633.5, 18616.0, 18585.0]
+cell 1 ratio 1.1
+cell 8 ratio 1.7
+cell 64 ratio 4.1
+cell 512 ratio 12.0
+edge 1 ratio 1.1
+edge 8 ratio 1.5
+edge 64 ratio 3.4
+edge 512 ratio 8.8

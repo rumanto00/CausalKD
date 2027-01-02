@@ -1,0 +1,33 @@
+
+cff-version: 1.2.0
+
+message: "If you use this reproducibility package, please cite the accompanying manuscript."
+
+title: "Network Utility Preservation in Compact Controllers for Shared Radio and Edge Networks"
+
+type: software
+
+authors:
+
+  - family-names: Rumanto
+
+    given-names: Yuliadi
+
+    affiliation: Universitas Indonesia
+
+  - family-names: Sari
+
+    given-names: Riri Fitri
+
+    affiliation: Universitas Indonesia
+
+  - family-names: Harwahyu
+
+    given-names: Ruki
+
+    affiliation: Universitas Indonesia
+
+year: 2026
+
+license: MIT
+

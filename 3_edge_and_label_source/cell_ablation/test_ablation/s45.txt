@@ -1,0 +1,7 @@
+rand {'partial_corr_mcs_hidden': -0.00027629794653381183, 'mcs_used': 25, 'share_top5_mcs': 0.20126, 'teacher_mae_vs_paired': 0.22998808324337006, 'argmax_agree_vs_paired': 0.5600000023841858}
+olla {'partial_corr_mcs_hidden': 0.2171048838242634, 'mcs_used': 25, 'share_top5_mcs': 0.44564333333333334, 'teacher_mae_vs_paired': 1.871792197227478, 'argmax_agree_vs_paired': 0.019999999552965164}
+eps {'partial_corr_mcs_hidden': 0.0761290333027589, 'mcs_used': 25, 'share_top5_mcs': 0.38135933333333333, 'teacher_mae_vs_paired': 0.20009349286556244, 'argmax_agree_vs_paired': 0.625}
+ckd       cell +0.0459 | student +0.0218 | others -0.0103 harmed 46/160
+rand_log  cell +0.0475 | student +0.0027 | others +0.0092 harmed 0/160
+olla_log  cell -3.3081 | student -0.5498 | others -0.2772 harmed 160/160
+eps_log   cell +0.0698 | student +0.0276 | others -0.0101 harmed 52/160

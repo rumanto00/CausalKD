@@ -1,0 +1,143 @@
+
+==== UMi NLOS: 17 seeds, change (%) against all users on OLLA 10%, mean [95% interval over seeds]
+method                     cell throughput        geometric mean         5th percentile           users left on OLLA       their p5    >1%   >10%   err%    lost
+CausalKD 1.4               +13.82 [+11.81, +15.83] +6.71 [+5.59, +7.83]   -5.35 [-8.31, -2.38]     -5.11 [-6.51, -3.72]         -4.4     84     11   22.5    57.9
+OLLA 15%                   +1.57 [+1.15, +1.99]   +2.44 [+2.09, +2.79]   +4.29 [+1.58, +7.01]     -2.92 [-3.24, -2.60]         -1.9     74      0   15.0   242.5
+BLER 10%                   +5.26 [+4.37, +6.15]   +4.93 [+4.06, +5.81]   +2.78 [+0.21, +5.36]     +2.99 [+2.73, +3.24]         +3.2      7      0    5.7    33.1
+BLER 20%                   +8.22 [+7.05, +9.39]   +8.96 [+8.08, +9.84]   +6.86 [+2.61, +11.11]    -0.79 [-1.10, -0.49]         -0.7     46      0   12.1    77.2
+KD from log, limited       +9.45 [+8.11, +10.80]  +7.72 [+6.69, +8.76]   +1.01 [-2.61, +4.63]     -2.62 [-3.58, -1.66]         -2.6     66      1   16.8    76.8
+Own throughput             +7.92 [+5.74, +10.10]  +10.72 [+9.34, +12.11] -5.29 [-10.06, -0.53]    -16.92 [-18.82, -15.03]     -17.2    100     89   48.1   166.5
+No teacher                 +13.77 [+11.71, +15.83] +6.68 [+5.50, +7.86]   -4.88 [-7.91, -1.86]     -5.44 [-6.90, -3.97]         -4.5     82     16   22.8    62.4
+CausalKD 1.8 (supplement)  +10.78 [+8.94, +12.62] +6.13 [+4.99, +7.27]   -3.97 [-6.83, -1.12]     -0.62 [-1.66, +0.43]         -0.6     42      1   13.2    32.3
+CausalKD 1.4 minus each comparator, points: mean [95%] (bootstrap 95%) SD, seeds won
+  vs OLLA 15%                 cell       +12.25 [+10.52, +13.98] (+10.72, +13.82) sd 3.36  17/17
+  vs OLLA 15%                 geomean    +4.27 [+3.24, +5.30] (+3.38, +5.24) sd 2.01  17/17
+  vs OLLA 15%                 p5         -9.64 [-12.80, -6.48] (-12.32, -6.69) sd 6.15  1/17
+  vs OLLA 15%                 OLLA users -2.19 [-3.52, -0.86] (-3.37, -0.97) sd 2.59  3/17
+  vs BLER 10%                 cell       +8.56 [+6.89, +10.23] (+7.04, +10.04) sd 3.25  17/17
+  vs BLER 10%                 geomean    +1.78 [+0.88, +2.67] (+1.03, +2.65) sd 1.74  15/17
+  vs BLER 10%                 p5         -8.13 [-11.36, -4.90] (-11.04, -5.20) sd 6.28  1/17
+  vs BLER 10%                 OLLA users -8.10 [-9.48, -6.71] (-9.28, -6.78) sd 2.70  0/17
+  vs BLER 20%                 cell       +5.60 [+4.37, +6.83] (+4.47, +6.70) sd 2.40  17/17
+  vs BLER 20%                 geomean    -2.25 [-2.95, -1.55] (-2.86, -1.60) sd 1.36  2/17
+  vs BLER 20%                 p5         -12.20 [-16.62, -7.79] (-16.31, -8.27) sd 8.58  2/17
+  vs BLER 20%                 OLLA users -4.32 [-5.50, -3.13] (-5.36, -3.20) sd 2.31  2/17
+  vs KD from log, limited     cell       +4.37 [+3.38, +5.36] (+3.48, +5.27) sd 1.93  17/17
+  vs KD from log, limited     geomean    -1.02 [-1.40, -0.64] (-1.35, -0.67) sd 0.74  2/17
+  vs KD from log, limited     p5         -6.36 [-9.38, -3.34] (-9.33, -3.99) sd 5.87  1/17
+  vs KD from log, limited     OLLA users -2.49 [-3.52, -1.46] (-3.41, -1.57) sd 2.00  3/17
+  vs Own throughput           cell       +5.90 [+4.72, +7.08] (+4.91, +7.02) sd 2.30  17/17
+  vs Own throughput           geomean    -4.02 [-5.01, -3.02] (-4.91, -3.12) sd 1.94  0/17
+  vs Own throughput           p5         -0.05 [-4.89, +4.78] (-4.60, +3.96) sd 9.41  10/17
+  vs Own throughput           OLLA users +11.81 [+10.12, +13.51] (+10.25, +13.27) sd 3.29  17/17
+  vs No teacher               cell       +0.05 [-0.16, +0.25] (-0.13, +0.24) sd 0.40  8/17
+  vs No teacher               geomean    +0.03 [-0.18, +0.23] (-0.15, +0.21) sd 0.40  9/17
+  vs No teacher               p5         -0.46 [-2.01, +1.08] (-1.88, +0.86) sd 3.01  8/17
+  vs No teacher               OLLA users +0.32 [+0.00, +0.64] (+0.03, +0.60) sd 0.62  11/17
+  vs CausalKD 1.8 (supplement) cell       +3.04 [+2.58, +3.51] (+2.64, +3.47) sd 0.90  17/17
+  vs CausalKD 1.8 (supplement) geomean    +0.58 [+0.26, +0.90] (+0.27, +0.84) sd 0.62  14/17
+  vs CausalKD 1.8 (supplement) p5         -1.37 [-3.79, +1.04] (-3.53, +0.82) sd 4.69  6/17
+  vs CausalKD 1.8 (supplement) OLLA users -4.49 [-5.41, -3.57] (-5.33, -3.68) sd 1.79  0/17
+H1 above tuned OLLA                        met      +12.25 [+10.52, +13.98]
+H2 above BLER 20%                          met      +5.60 [+4.37, +6.83]
+H3 above KD from log                       met      +4.37 [+3.38, +5.36]
+H4 above own throughput                    met      +5.90 [+4.72, +7.08]
+H5 equal to no teacher within 1 point      met      90% +0.05 [-0.12, +0.21]
+Fairness wording 'does not harm other users' allowed: False -5.11 [-6.51, -3.72]
+WIN UMi NLOS
+
+==== San Francisco: 17 seeds, change (%) against all users on OLLA 10%, mean [95% interval over seeds]
+method                     cell throughput        geometric mean         5th percentile           users left on OLLA       their p5    >1%   >10%   err%    lost
+CausalKD 1.4               +3.51 [+3.24, +3.78]   +3.34 [+3.07, +3.60]   +1.33 [-0.42, +3.08]     +3.64 [+3.40, +3.88]         +3.3      0      0    2.2    22.5
+OLLA 7%                    +0.24 [+0.14, +0.33]   +0.05 [-0.04, +0.15]   -0.86 [-1.80, +0.08]     +1.43 [+1.32, +1.54]         +1.4      0      0    6.5    54.8
+BLER 10%                   +2.70 [+2.52, +2.87]   +2.72 [+2.55, +2.88]   +2.41 [+1.26, +3.55]     +2.49 [+2.28, +2.70]         +2.4      0      0    4.2    59.5
+BLER 20%                   +0.63 [+0.29, +0.98]   +0.76 [+0.41, +1.12]   +1.60 [+0.68, +2.52]     +0.06 [-0.27, +0.40]         +0.3     11      0    8.6   117.8
+KD from log, limited       +1.78 [+1.61, +1.95]   +1.72 [+1.54, +1.89]   +1.29 [+0.30, +2.29]     +2.05 [+1.88, +2.22]         +2.1      0      0    4.4   122.1
+Own throughput             +2.50 [+2.06, +2.95]   +2.78 [+2.46, +3.10]   +5.09 [+2.16, +8.02]     +2.07 [+1.66, +2.48]         +2.0      2      0    4.8    42.3
+No teacher                 +3.34 [+3.02, +3.67]   +3.13 [+2.81, +3.45]   +1.24 [-0.60, +3.08]     +3.85 [+3.58, +4.13]         +3.4      0      0    1.8    16.2
+CausalKD 1.8 (supplement)  +3.56 [+3.26, +3.85]   +3.30 [+3.01, +3.60]   +0.74 [-1.02, +2.51]     +3.91 [+3.64, +4.17]         +3.5      0      0    1.6    17.5
+CausalKD 1.4 minus each comparator, points: mean [95%] (bootstrap 95%) SD, seeds won
+  vs OLLA 7%                  cell       +3.27 [+3.02, +3.52] (+3.05, +3.50) sd 0.49  17/17
+  vs OLLA 7%                  geomean    +3.28 [+3.03, +3.54] (+3.05, +3.51) sd 0.50  17/17
+  vs OLLA 7%                  p5         +2.19 [+0.80, +3.58] (+0.84, +3.37) sd 2.70  14/17
+  vs OLLA 7%                  OLLA users +2.21 [+2.04, +2.38] (+2.07, +2.37) sd 0.32  17/17
+  vs BLER 10%                 cell       +0.81 [+0.59, +1.03] (+0.62, +1.01) sd 0.42  17/17
+  vs BLER 10%                 geomean    +0.62 [+0.38, +0.86] (+0.41, +0.84) sd 0.47  16/17
+  vs BLER 10%                 p5         -1.08 [-2.19, +0.03] (-2.18, -0.20) sd 2.16  5/17
+  vs BLER 10%                 OLLA users +1.15 [+1.01, +1.30] (+1.03, +1.28) sd 0.28  17/17
+  vs BLER 20%                 cell       +2.88 [+2.36, +3.39] (+2.43, +3.36) sd 1.00  17/17
+  vs BLER 20%                 geomean    +2.57 [+2.03, +3.12] (+2.10, +3.09) sd 1.06  17/17
+  vs BLER 20%                 p5         -0.27 [-2.00, +1.46] (-1.85, +1.23) sd 3.36  9/17
+  vs BLER 20%                 OLLA users +3.58 [+3.18, +3.97] (+3.24, +3.94) sd 0.77  17/17
+  vs KD from log, limited     cell       +1.73 [+1.44, +2.02] (+1.49, +2.01) sd 0.56  17/17
+  vs KD from log, limited     geomean    +1.62 [+1.32, +1.92] (+1.37, +1.92) sd 0.59  17/17
+  vs KD from log, limited     p5         +0.04 [-1.21, +1.28] (-1.20, +1.05) sd 2.43  11/17
+  vs KD from log, limited     OLLA users +1.59 [+1.42, +1.76] (+1.44, +1.75) sd 0.34  17/17
+  vs Own throughput           cell       +1.00 [+0.51, +1.50] (+0.65, +1.51) sd 0.96  17/17
+  vs Own throughput           geomean    +0.55 [+0.29, +0.82] (+0.35, +0.82) sd 0.52  16/17
+  vs Own throughput           p5         -3.76 [-7.11, -0.41] (-7.15, -1.33) sd 6.51  4/17
+  vs Own throughput           OLLA users +1.57 [+1.06, +2.07] (+1.17, +2.08) sd 0.99  17/17
+  vs No teacher               cell       +0.16 [+0.02, +0.31] (+0.03, +0.30) sd 0.29  14/17
+  vs No teacher               geomean    +0.20 [+0.07, +0.34] (+0.09, +0.33) sd 0.26  14/17
+  vs No teacher               p5         +0.09 [-0.26, +0.43] (-0.22, +0.41) sd 0.68  10/17
+  vs No teacher               OLLA users -0.21 [-0.33, -0.09] (-0.32, -0.11) sd 0.23  4/17
+  vs CausalKD 1.8 (supplement) cell       -0.05 [-0.11, +0.01] (-0.10, +0.01) sd 0.12  8/17
+  vs CausalKD 1.8 (supplement) geomean    +0.03 [-0.04, +0.10] (-0.03, +0.09) sd 0.13  10/17
+  vs CausalKD 1.8 (supplement) p5         +0.58 [+0.16, +1.01] (+0.23, +0.99) sd 0.82  12/17
+  vs CausalKD 1.8 (supplement) OLLA users -0.27 [-0.33, -0.20] (-0.32, -0.21) sd 0.12  1/17
+H1 above tuned OLLA                        met      +3.27 [+3.02, +3.52]
+H2 not worse than BLER 10% by 0.5 point    met      +0.81 [+0.59, +1.03]
+H3 above KD from log                       met      +1.73 [+1.44, +2.02]
+H4 above own throughput                    met      +1.00 [+0.51, +1.50]
+H5 equal to no teacher within 1 point      met      90% +0.16 [+0.04, +0.29]
+Fairness wording 'does not harm other users' allowed: True +3.64 [+3.40, +3.88]
+WIN San Francisco
+
+==== Florence: 17 seeds, change (%) against all users on OLLA 10%, mean [95% interval over seeds]
+method                     cell throughput        geometric mean         5th percentile           users left on OLLA       their p5    >1%   >10%   err%    lost
+CausalKD 1.4               +2.38 [+1.56, +3.19]   +1.94 [+1.06, +2.83]   -0.69 [-2.61, +1.22]     +0.83 [-0.44, +2.09]         +1.4     17      1   11.4   565.8
+OLLA 7%                    -0.68 [-1.16, -0.20]   -1.13 [-1.64, -0.63]   -1.51 [-2.85, -0.17]     +0.88 [+0.38, +1.38]         +0.4     15      1   10.1   589.9
+BLER 10%                   +1.90 [+1.23, +2.58]   +1.95 [+1.25, +2.65]   +1.15 [-0.26, +2.56]     +1.85 [+1.22, +2.48]         +2.4      6      1    9.2   578.9
+BLER 20%                   +0.62 [-0.16, +1.41]   +1.30 [+0.35, +2.25]   +2.01 [-0.35, +4.37]     -1.06 [-1.76, -0.36]         -1.0     51      1   14.6   635.3
+KD from log, limited       +0.71 [-0.15, +1.58]   +0.77 [-0.08, +1.62]   -1.90 [-4.38, +0.57]     -0.75 [-1.68, +0.18]         -0.9     41      1   14.0   636.1
+Own throughput             -3.62 [-4.83, -2.41]   +0.33 [-1.06, +1.72]   +12.39 [-0.71, +25.49]   -7.50 [-9.49, -5.50]         -7.8     93     35   26.1   701.2
+No teacher                 +2.19 [+1.37, +3.00]   +1.86 [+1.07, +2.66]   -0.44 [-2.33, +1.46]     +0.95 [-0.04, +1.93]         +1.6     18      1   11.3   585.1
+CausalKD 1.8 (supplement)  +2.20 [+1.44, +2.97]   +1.73 [+0.92, +2.55]   -0.80 [-3.09, +1.49]     +1.88 [+1.25, +2.52]         +2.9      7      1    9.0   574.1
+CausalKD 1.4 minus each comparator, points: mean [95%] (bootstrap 95%) SD, seeds won
+  vs OLLA 7%                  cell       +3.05 [+2.28, +3.83] (+2.37, +3.77) sd 1.51  17/17
+  vs OLLA 7%                  geomean    +3.07 [+2.17, +3.98] (+2.27, +3.90) sd 1.77  17/17
+  vs OLLA 7%                  p5         +0.82 [-1.34, +2.97] (-1.18, +2.67) sd 4.19  12/17
+  vs OLLA 7%                  OLLA users -0.05 [-1.38, +1.27] (-1.45, +0.96) sd 2.58  12/17
+  vs BLER 10%                 cell       +0.47 [-0.35, +1.29] (-0.25, +1.21) sd 1.59  12/17
+  vs BLER 10%                 geomean    -0.01 [-0.89, +0.87] (-0.82, +0.76) sd 1.71  7/17
+  vs BLER 10%                 p5         -1.84 [-3.71, +0.02] (-3.70, -0.34) sd 3.63  6/17
+  vs BLER 10%                 OLLA users -1.03 [-2.50, +0.45] (-2.54, +0.10) sd 2.87  6/17
+  vs BLER 20%                 cell       +1.75 [+1.11, +2.40] (+1.18, +2.34) sd 1.25  16/17
+  vs BLER 20%                 geomean    +0.64 [-0.19, +1.48] (-0.13, +1.39) sd 1.63  12/17
+  vs BLER 20%                 p5         -2.71 [-5.66, +0.24] (-5.41, -0.12) sd 5.74  7/17
+  vs BLER 20%                 OLLA users +1.89 [+0.48, +3.30] (+0.42, +2.93) sd 2.74  16/17
+  vs KD from log, limited     cell       +1.66 [+1.01, +2.32] (+1.08, +2.27) sd 1.28  16/17
+  vs KD from log, limited     geomean    +1.17 [+0.45, +1.89] (+0.52, +1.81) sd 1.40  14/17
+  vs KD from log, limited     p5         +1.21 [-1.07, +3.49] (-0.90, +3.19) sd 4.43  11/17
+  vs KD from log, limited     OLLA users +1.57 [+0.44, +2.71] (+0.45, +2.51) sd 2.20  15/17
+  vs Own throughput           cell       +6.00 [+4.59, +7.41] (+4.68, +7.24) sd 2.74  17/17
+  vs Own throughput           geomean    +1.61 [+0.45, +2.78] (+0.53, +2.61) sd 2.26  14/17
+  vs Own throughput           p5         -13.09 [-26.55, +0.38] (-26.36, -2.58) sd 26.20  7/17
+  vs Own throughput           OLLA users +8.32 [+6.27, +10.37] (+6.49, +10.16) sd 3.99  17/17
+  vs No teacher               cell       +0.19 [-0.35, +0.72] (-0.31, +0.65) sd 1.04  11/17
+  vs No teacher               geomean    +0.08 [-0.52, +0.67] (-0.49, +0.58) sd 1.16  10/17
+  vs No teacher               p5         -0.26 [-1.23, +0.71] (-1.10, +0.63) sd 1.88  7/17
+  vs No teacher               OLLA users -0.12 [-0.73, +0.49] (-0.71, +0.39) sd 1.19  8/17
+  vs CausalKD 1.8 (supplement) cell       +0.17 [-0.65, +1.00] (-0.57, +0.92) sd 1.61  9/17
+  vs CausalKD 1.8 (supplement) geomean    +0.21 [-0.67, +1.09] (-0.60, +0.97) sd 1.71  12/17
+  vs CausalKD 1.8 (supplement) p5         +0.11 [-1.66, +1.88] (-1.54, +1.65) sd 3.45  10/17
+  vs CausalKD 1.8 (supplement) OLLA users -1.06 [-2.21, +0.09] (-2.14, -0.06) sd 2.24  4/17
+H1 above tuned OLLA                        met      +3.05 [+2.28, +3.83]
+H2 not worse than BLER 10% by 0.5 point    met      +0.47 [-0.35, +1.29]
+H3 above KD from log                       met      +1.66 [+1.01, +2.32]
+H4 above own throughput                    met      +6.00 [+4.59, +7.41]
+H5 equal to no teacher within 1 point      met      90% +0.19 [-0.25, +0.63]
+Fairness wording 'does not harm other users' allowed: True +0.83 [-0.44, +2.09]
+WIN Florence
+
+CLAIM ROW: UMi wins, cities win | UMi wins

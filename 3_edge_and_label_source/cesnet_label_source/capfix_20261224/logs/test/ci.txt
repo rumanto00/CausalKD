@@ -1,0 +1,60 @@
+== load 2.0 rule 0.9969, rings 60, seeds 3, margin L3 None
+  kd_int           minus rule  +0.0011 [+0.0006, +0.0016] seeds [0.0011, 0.0011, 0.0011] | rings better [60, 60, 60] | harmed nodes [0, 0, 0] worst -0.000
+  kd_int_opt@.1    minus rule  +0.0009 [+0.0005, +0.0013] seeds [0.0009, 0.0009, 0.0009] | rings better [59, 60, 60] | harmed nodes [0, 0, 0] worst -0.001
+  kd_int_pes@.1    minus rule  +0.0006 [+0.0002, +0.0011] seeds [0.0005, 0.0007, 0.0007] | rings better [24, 26, 25] | harmed nodes [1, 0, 1] worst -0.013
+  kd_q_rule@100    minus rule  +0.0000 [-0.0000, +0.0001] seeds [-0.0, 0.0, 0.0] | rings better [18, 21, 21] | harmed nodes [0, 0, 0] worst -0.001
+  kd_wm_noisy@1    minus rule  -0.4257 [-0.8983, -0.0433] seeds [0.0007, 0.0009, -1.2788] | rings better [59, 60, 52] | harmed nodes [4, 0, 23] worst -190.025
+  kd_wm_rule       minus rule  -0.8582 [-1.5816, -0.2644] seeds [-0.0011, -2.5497, -0.0239] | rings better [42, 47, 33] | harmed nodes [9, 26, 23] worst -246.321
+  kd_wm_rule@1     minus rule  +0.0010 [+0.0007, +0.0015] seeds [0.0011, 0.001, 0.001] | rings better [60, 60, 60] | harmed nodes [0, 0, 1] worst -0.003
+  L2 wm_rule@1 - q_rule@100            +0.0010 [+0.0007, +0.0014] seeds [0.0011, 0.001, 0.001]
+  L3 wm_rule@1 - int                   -0.0000 [-0.0001, +0.0000] seeds [0.0, -0.0001, -0.0]
+  L4 wm_rule@1 - int_opt@.1            +0.0002 [+0.0001, +0.0002] seeds [0.0002, 0.0001, 0.0001]
+  L4 wm_rule@1 - int_pes@.1            +0.0004 [+0.0004, +0.0005] seeds [0.0006, 0.0003, 0.0004]
+     wm_rule@1 - wm_rule (no penalty)  +0.8593 [+0.2653, +1.5831] seeds [0.0022, 2.5507, 0.0249]
+     wm_rule@1 - wm_noisy@1            +0.4268 [+0.0440, +0.8999] seeds [0.0004, 0.0001, 1.2798]
+  L5 int - q_rule@100                  +0.0010 [+0.0007, +0.0015] seeds [0.0011, 0.001, 0.001]
+== load 2.5 rule 0.9797, rings 60, seeds 3, margin L3 0.00045
+  kd_int           minus rule  -0.0316 [-0.0568, -0.0105] seeds [-0.003, -0.0921, 0.0003] | rings better [53, 53, 53] | harmed nodes [14, 26, 18] worst -7.284
+  kd_int_opt@.1    minus rule  -0.0431 [-0.0763, -0.0164] seeds [-0.0077, -0.0035, -0.1182] | rings better [53, 53, 43] | harmed nodes [31, 30, 41] worst -8.457
+  kd_int_pes@.1    minus rule  -0.0015 [-0.0038, +0.0004] seeds [-0.0025, -0.0009, -0.0012] | rings better [42, 50, 47] | harmed nodes [20, 13, 20] worst -0.484
+  kd_q_rule@100    minus rule  -0.0000 [-0.0001, +0.0001] seeds [-0.0001, -0.0, 0.0] | rings better [14, 22, 21] | harmed nodes [17, 17, 13] worst -0.014
+  kd_wm_noisy@1    minus rule  -4.4035 [-7.6463, -1.8365] seeds [-0.0007, 0.0019, -13.2117] | rings better [50, 60, 37] | harmed nodes [22, 6, 68] worst -890.275
+  kd_wm_rule       minus rule  -4.5051 [-7.6897, -1.9416] seeds [-0.0121, -13.3753, -0.1279] | rings better [37, 26, 27] | harmed nodes [42, 69, 63] worst -907.686
+  kd_wm_rule@1     minus rule  -0.0241 [-0.0438, -0.0077] seeds [-0.0594, -0.0062, -0.0068] | rings better [53, 46, 52] | harmed nodes [16, 24, 17] worst -5.462
+  L2 wm_rule@1 - q_rule@100            -0.0241 [-0.0438, -0.0076] seeds [-0.0593, -0.0061, -0.0068]
+  L3 wm_rule@1 - int                   +0.0075 [+0.0024, +0.0137] seeds [-0.0563, 0.0859, -0.0071]
+  L4 wm_rule@1 - int_opt@.1            +0.0190 [+0.0075, +0.0330] seeds [-0.0516, -0.0026, 0.1114]
+  L4 wm_rule@1 - int_pes@.1            -0.0226 [-0.0402, -0.0081] seeds [-0.0569, -0.0053, -0.0056]
+     wm_rule@1 - wm_rule (no penalty)  +4.4810 [+1.9321, +7.6462] seeds [-0.0472, 13.3691, 0.1211]
+     wm_rule@1 - wm_noisy@1            +4.3794 [+1.8289, +7.6046] seeds [-0.0587, -0.0081, 13.2049]
+  L5 int - q_rule@100                  -0.0316 [-0.0569, -0.0104] seeds [-0.0029, -0.0921, 0.0003]
+== load 3.0 rule 0.9161, rings 60, seeds 3, margin L3 0.0013
+  kd_int           minus rule  -0.1487 [-0.2686, -0.0508] seeds [-0.024, -0.4315, 0.0095] | rings better [53, 43, 60] | harmed nodes [23, 49, 18] worst -40.309
+  kd_int_opt@.1    minus rule  -0.1638 [-0.2908, -0.0619] seeds [-0.0341, -0.0261, -0.4312] | rings better [53, 53, 36] | harmed nodes [38, 36, 71] worst -32.241
+  kd_int_pes@.1    minus rule  +0.0065 [+0.0040, +0.0093] seeds [0.0058, 0.0059, 0.0078] | rings better [54, 58, 57] | harmed nodes [36, 14, 21] worst -1.425
+  kd_q_rule@100    minus rule  -0.0006 [-0.0009, -0.0003] seeds [-0.0005, -0.0007, -0.0004] | rings better [6, 13, 13] | harmed nodes [65, 52, 58] worst -0.144
+  kd_wm_noisy@1    minus rule  -8.6194 [-14.7325, -3.5872] seeds [0.0037, 0.0084, -25.8702] | rings better [54, 60, 27] | harmed nodes [38, 13, 119] worst -1513.972
+  kd_wm_rule       minus rule  -9.4826 [-15.2646, -4.5745] seeds [-0.0319, -27.9255, -0.4905] | rings better [27, 15, 23] | harmed nodes [62, 123, 100] worst -1522.071
+  kd_wm_rule@1     minus rule  -0.1260 [-0.2265, -0.0430] seeds [-0.3162, -0.0223, -0.0396] | rings better [46, 45, 47] | harmed nodes [39, 58, 42] worst -20.966
+  L2 wm_rule@1 - q_rule@100            -0.1255 [-0.2258, -0.0425] seeds [-0.3157, -0.0216, -0.0392]
+  L3 wm_rule@1 - int                   +0.0226 [-0.0001, +0.0535] seeds [-0.2922, 0.4092, -0.0491]
+  L4 wm_rule@1 - int_opt@.1            +0.0377 [+0.0108, +0.0701] seeds [-0.2821, 0.0037, 0.3916]
+  L4 wm_rule@1 - int_pes@.1            -0.1325 [-0.2341, -0.0489] seeds [-0.322, -0.0282, -0.0474]
+     wm_rule@1 - wm_rule (no penalty)  +9.3566 [+4.5306, +15.0340] seeds [-0.2843, 27.9032, 0.4509]
+     wm_rule@1 - wm_noisy@1            +8.4933 [+3.5391, +14.5068] seeds [-0.3199, -0.0307, 25.8306]
+  L5 int - q_rule@100                  -0.1481 [-0.2680, -0.0504] seeds [-0.0235, -0.4307, 0.01]
+== load 3.5 rule 0.7494, rings 60, seeds 3, margin L3 0.0031
+  kd_int           minus rule  -1.0634 [-2.1249, -0.2502] seeds [-0.1138, -3.1004, 0.0241] | rings better [46, 28, 59] | harmed nodes [56, 95, 48] worst -373.274
+  kd_int_opt@.1    minus rule  -0.7493 [-1.3453, -0.2473] seeds [-0.1545, -0.1483, -1.9451] | rings better [44, 45, 28] | harmed nodes [86, 94, 114] worst -169.260
+  kd_int_pes@.1    minus rule  +0.0119 [-0.0080, +0.0287] seeds [0.0095, 0.0052, 0.0211] | rings better [45, 53, 51] | harmed nodes [55, 40, 48] worst -8.748
+  kd_q_rule@100    minus rule  -0.0026 [-0.0043, -0.0014] seeds [-0.0018, -0.0037, -0.0023] | rings better [2, 1, 2] | harmed nodes [144, 114, 99] worst -0.575
+  kd_wm_noisy@1    minus rule  -17.2973 [-28.9064, -7.9521] seeds [-0.0165, 0.0191, -51.8943] | rings better [46, 59, 17] | harmed nodes [68, 25, 181] worst -4726.570
+  kd_wm_rule       minus rule  -25.1606 [-40.5436, -11.4354] seeds [-0.1919, -71.9528, -3.337] | rings better [29, 7, 20] | harmed nodes [103, 171, 144] worst -4797.251
+  kd_wm_rule@1     minus rule  -1.0368 [-2.0850, -0.2544] seeds [-2.669, -0.125, -0.3162] | rings better [32, 37, 35] | harmed nodes [92, 80, 72] worst -424.653
+  L2 wm_rule@1 - q_rule@100            -1.0342 [-2.0807, -0.2529] seeds [-2.6672, -0.1213, -0.314]
+  L3 wm_rule@1 - int                   +0.0266 [-0.2672, +0.4204] seeds [-2.5552, 2.9753, -0.3404]
+  L4 wm_rule@1 - int_opt@.1            -0.2875 [-0.7919, +0.0503] seeds [-2.5146, 0.0232, 1.6288]
+  L4 wm_rule@1 - int_pes@.1            -1.0487 [-2.0999, -0.2673] seeds [-2.6785, -0.1302, -0.3374]
+     wm_rule@1 - wm_rule (no penalty)  +24.1238 [+11.0682, +38.7713] seeds [-2.4771, 71.8278, 3.0208]
+     wm_rule@1 - wm_noisy@1            +16.2605 [+7.5405, +27.2188] seeds [-2.6525, -0.1441, 51.5781]
+  L5 int - q_rule@100                  -1.0608 [-2.1207, -0.2487] seeds [-0.1121, -3.0966, 0.0264]

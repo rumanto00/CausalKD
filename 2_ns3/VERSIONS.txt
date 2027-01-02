@@ -1,0 +1,8 @@
+python Python 3.13.18
+sionna-rt 2.2.1, mitsuba 3.9.1
+torch 2.16.0+cu132 numpy 2.5.3 scipy 1.18.1
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+ac04732b78b6f833ab9ebfb3f2606722cd125305ec72602f9ae0e70489701159  bin8/ns3.44-ckd-cell-optimized
+03701abe7c271013163a8e9fcaa3452dac38215d9fe8be075dd2e446f30d0d85  bin8/ns3.44-ckd-mask-optimized
+2c81dd546d44728de85c92b9e99c5aaa24131667f9564daf3f84f3ecf5c13454  bin8/ns3.44-ckd-multi-optimized
+d45a7c642d64a90d84957b3e4e00c2a501b76debe6d1127227bea61bbaf54b27  bin8/lib/libns3.44-nr-optimized.so

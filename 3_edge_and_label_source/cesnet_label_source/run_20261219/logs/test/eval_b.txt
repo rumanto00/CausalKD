@@ -1,0 +1,52 @@
+== load 2.0 rule score 0.9969 (global 0.9969, per ring 0.9429)
+  s17_b    teacher_int_pes@.1 vs rule +0.0007, rings better 28 of 60, nodes worse >0.002   1 of 480, worst -0.006
+  s17_b    kd_int_pes@.1  vs rule +0.0005, rings better 24 of 60, nodes worse >0.002   1 of 480, worst -0.013
+  s17_b    teacher_q_rule@100 vs rule +0.0001, rings better 20 of 60, nodes worse >0.002   0 of 480, worst -0.001
+  s17_b    kd_q_rule@100  vs rule -0.0000, rings better 18 of 60, nodes worse >0.002   0 of 480, worst -0.001
+  s18_b    teacher_int_pes@.1 vs rule +0.0008, rings better 31 of 60, nodes worse >0.002   0 of 480, worst -0.001
+  s18_b    kd_int_pes@.1  vs rule +0.0007, rings better 26 of 60, nodes worse >0.002   0 of 480, worst -0.001
+  s18_b    teacher_q_rule@100 vs rule +0.0001, rings better 21 of 60, nodes worse >0.002   0 of 480, worst -0.001
+  s18_b    kd_q_rule@100  vs rule +0.0000, rings better 21 of 60, nodes worse >0.002   0 of 480, worst -0.001
+  s19_b    teacher_int_pes@.1 vs rule +0.0008, rings better 32 of 60, nodes worse >0.002   1 of 480, worst -0.006
+  s19_b    kd_int_pes@.1  vs rule +0.0007, rings better 25 of 60, nodes worse >0.002   1 of 480, worst -0.008
+  s19_b    teacher_q_rule@100 vs rule +0.0001, rings better 21 of 60, nodes worse >0.002   0 of 480, worst -0.001
+  s19_b    kd_q_rule@100  vs rule +0.0000, rings better 21 of 60, nodes worse >0.002   0 of 480, worst -0.001
+== load 2.5 rule score 0.9797 (global 0.9797, per ring 0.9797)
+  s17_b    teacher_int_pes@.1 vs rule -0.0017, rings better 45 of 60, nodes worse >0.002  19 of 480, worst -0.427
+  s17_b    kd_int_pes@.1  vs rule -0.0025, rings better 42 of 60, nodes worse >0.002  20 of 480, worst -0.465
+  s17_b    teacher_q_rule@100 vs rule -0.0009, rings better 27 of 60, nodes worse >0.002  15 of 480, worst -0.132
+  s17_b    kd_q_rule@100  vs rule -0.0001, rings better 14 of 60, nodes worse >0.002  17 of 480, worst -0.012
+  s18_b    teacher_int_pes@.1 vs rule -0.0003, rings better 50 of 60, nodes worse >0.002  16 of 480, worst -0.341
+  s18_b    kd_int_pes@.1  vs rule -0.0009, rings better 50 of 60, nodes worse >0.002  13 of 480, worst -0.484
+  s18_b    teacher_q_rule@100 vs rule -0.0004, rings better 42 of 60, nodes worse >0.002  12 of 480, worst -0.077
+  s18_b    kd_q_rule@100  vs rule -0.0000, rings better 22 of 60, nodes worse >0.002  17 of 480, worst -0.014
+  s19_b    teacher_int_pes@.1 vs rule -0.0010, rings better 48 of 60, nodes worse >0.002  19 of 480, worst -0.325
+  s19_b    kd_int_pes@.1  vs rule -0.0012, rings better 47 of 60, nodes worse >0.002  20 of 480, worst -0.342
+  s19_b    teacher_q_rule@100 vs rule -0.0069, rings better 37 of 60, nodes worse >0.002  20 of 480, worst -0.915
+  s19_b    kd_q_rule@100  vs rule +0.0000, rings better 21 of 60, nodes worse >0.002  13 of 480, worst -0.012
+== load 3.0 rule score 0.9161 (global 0.9160, per ring 0.9161)
+  s17_b    teacher_int_pes@.1 vs rule +0.0063, rings better 55 of 60, nodes worse >0.002  32 of 480, worst -0.809
+  s17_b    kd_int_pes@.1  vs rule +0.0058, rings better 54 of 60, nodes worse >0.002  36 of 480, worst -0.875
+  s17_b    teacher_q_rule@100 vs rule -0.0978, rings better 13 of 60, nodes worse >0.002  42 of 480, worst -8.343
+  s17_b    kd_q_rule@100  vs rule -0.0005, rings better  6 of 60, nodes worse >0.002  65 of 480, worst -0.079
+  s18_b    teacher_int_pes@.1 vs rule +0.0094, rings better 60 of 60, nodes worse >0.002  16 of 480, worst -0.544
+  s18_b    kd_int_pes@.1  vs rule +0.0059, rings better 58 of 60, nodes worse >0.002  14 of 480, worst -1.425
+  s18_b    teacher_q_rule@100 vs rule -0.5333, rings better 32 of 60, nodes worse >0.002  32 of 480, worst -110.151
+  s18_b    kd_q_rule@100  vs rule -0.0007, rings better 13 of 60, nodes worse >0.002  52 of 480, worst -0.144
+  s19_b    teacher_int_pes@.1 vs rule +0.0093, rings better 58 of 60, nodes worse >0.002  24 of 480, worst -0.382
+  s19_b    kd_int_pes@.1  vs rule +0.0078, rings better 57 of 60, nodes worse >0.002  21 of 480, worst -0.514
+  s19_b    teacher_q_rule@100 vs rule -1.5271, rings better 18 of 60, nodes worse >0.002  57 of 480, worst -363.319
+  s19_b    kd_q_rule@100  vs rule -0.0004, rings better 13 of 60, nodes worse >0.002  58 of 480, worst -0.067
+== load 3.5 rule score 0.7494 (global 0.7490, per ring 0.7494)
+  s17_b    teacher_int_pes@.1 vs rule +0.0109, rings better 45 of 60, nodes worse >0.002  55 of 480, worst -6.333
+  s17_b    kd_int_pes@.1  vs rule +0.0095, rings better 45 of 60, nodes worse >0.002  55 of 480, worst -6.722
+  s17_b    teacher_q_rule@100 vs rule -0.5809, rings better  1 of 60, nodes worse >0.002  96 of 480, worst -52.686
+  s17_b    kd_q_rule@100  vs rule -0.0018, rings better  2 of 60, nodes worse >0.002 144 of 480, worst -0.282
+  s18_b    teacher_int_pes@.1 vs rule +0.0246, rings better 57 of 60, nodes worse >0.002  41 of 480, worst -4.191
+  s18_b    kd_int_pes@.1  vs rule +0.0052, rings better 53 of 60, nodes worse >0.002  40 of 480, worst -8.748
+  s18_b    teacher_q_rule@100 vs rule -3.9332, rings better 11 of 60, nodes worse >0.002  72 of 480, worst -439.458
+  s18_b    kd_q_rule@100  vs rule -0.0037, rings better  1 of 60, nodes worse >0.002 114 of 480, worst -0.575
+  s19_b    teacher_int_pes@.1 vs rule +0.0274, rings better 52 of 60, nodes worse >0.002  49 of 480, worst -2.645
+  s19_b    kd_int_pes@.1  vs rule +0.0211, rings better 51 of 60, nodes worse >0.002  48 of 480, worst -3.589
+  s19_b    teacher_q_rule@100 vs rule -7.1559, rings better  1 of 60, nodes worse >0.002 106 of 480, worst -1237.033
+  s19_b    kd_q_rule@100  vs rule -0.0023, rings better  2 of 60, nodes worse >0.002  99 of 480, worst -0.286

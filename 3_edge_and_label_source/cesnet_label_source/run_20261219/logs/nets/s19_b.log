@@ -1,0 +1,2 @@
+int_pes:.1     own validation 0.0414 | true cost on held-out donor rings: teacher 0.0146 student 0.0150 | 4676s
+q_rule:100     own validation nan | true cost on held-out donor rings: teacher 0.0234 student 0.0240 | 6255s

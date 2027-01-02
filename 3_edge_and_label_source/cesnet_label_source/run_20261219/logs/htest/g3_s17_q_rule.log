@@ -1,0 +1,2 @@
+logs: cost 0.6281, corr(hidden load, share moved) 0.525
+q_rule:100   own validation nan | true cost on held-out donor rings: teacher 0.2938 student 0.2936 | 909s

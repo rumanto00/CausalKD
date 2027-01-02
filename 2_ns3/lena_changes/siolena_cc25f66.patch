@@ -1,0 +1,383 @@
+diff --git a/contrib/nr/CMakeLists.txt b/contrib/nr/CMakeLists.txt
+index dc8eb95..d03e456 100644
+--- a/contrib/nr/CMakeLists.txt
++++ b/contrib/nr/CMakeLists.txt
+@@ -283,6 +283,7 @@ set(header_files
+     model/nr-ccm-rrc-sap.h
+     model/nr-ch-access-manager.h
+     model/nr-chunk-processor.h
++    model/nr-ckd-hook.h
+     model/nr-common.h
+     model/nr-component-carrier.h
+     model/nr-control-messages.h
+diff --git a/contrib/nr/examples/CMakeLists.txt b/contrib/nr/examples/CMakeLists.txt
+index 6e5b806..d7066fa 100644
+--- a/contrib/nr/examples/CMakeLists.txt
++++ b/contrib/nr/examples/CMakeLists.txt
+@@ -26,6 +26,8 @@ set(base_examples
+     cttc-nr-multi-flow-qos-sched
+     gsoc-nr-channel-models
+     traces-channel-example
++    ckd-cell
++    ckd-multi
+ )
+ foreach(
+   example
+diff --git a/contrib/nr/helper/ideal-beamforming-helper.cc b/contrib/nr/helper/ideal-beamforming-helper.cc
+index 3c905d9..3a5b6eb 100644
+--- a/contrib/nr/helper/ideal-beamforming-helper.cc
++++ b/contrib/nr/helper/ideal-beamforming-helper.cc
+@@ -5,6 +5,8 @@
+ 
+ #include "ideal-beamforming-helper.h"
+ 
++#include <fstream>
++
+ #include "ns3/ideal-beamforming-algorithm.h"
+ #include "ns3/log.h"
+ #include "ns3/node.h"
+diff --git a/contrib/nr/model/nr-gnb-rrc.cc b/contrib/nr/model/nr-gnb-rrc.cc
+index 9b1f375..a13c597 100644
+--- a/contrib/nr/model/nr-gnb-rrc.cc
++++ b/contrib/nr/model/nr-gnb-rrc.cc
+@@ -12,6 +12,7 @@
+ //   Biljana Bojovic <biljana.bojovic@cttc.es> (Carrier Aggregation)
+ //   Vignesh Babu <ns3-dev@esk.fraunhofer.de> (RLF extensions)
+ 
++#include "nr-ckd-hook.h"
+ #include "nr-gnb-rrc.h"
+ 
+ #include "bandwidth-part-gnb.h"
+@@ -1834,7 +1835,7 @@ NrGnbRrc::NrGnbRrc()
+       m_s1SapProvider(nullptr),
+       m_cphySapProvider(0),
+       m_configured(false),
+-      m_lastAllocatedRnti(0),
++      m_lastAllocatedRnti(NrCkdHook::RntiBase()),
+       m_lastAllocatedConfigurationIndex(0),
+       m_reconfigureUes(false),
+       m_numberOfComponentCarriers(0),
+@@ -1944,7 +1945,7 @@ NrGnbRrc::GetTypeId()
+                           "timer should not be greater than T300 timer at UE RRC",
+                           TimeValue(MilliSeconds(15)),
+                           MakeTimeAccessor(&NrGnbRrc::m_connectionRequestTimeoutDuration),
+-                          MakeTimeChecker(MilliSeconds(1), MilliSeconds(15)))
++                          MakeTimeChecker(MilliSeconds(1), Seconds(2)))
+             .AddAttribute("ConnectionSetupTimeoutDuration",
+                           "After accepting connection request, if no RRC CONNECTION "
+                           "SETUP COMPLETE is received before this time, the UE "
+diff --git a/contrib/nr/model/nr-mac-scheduler-cqi-management.cc b/contrib/nr/model/nr-mac-scheduler-cqi-management.cc
+index cb1d23b..7c686d6 100644
+--- a/contrib/nr/model/nr-mac-scheduler-cqi-management.cc
++++ b/contrib/nr/model/nr-mac-scheduler-cqi-management.cc
+@@ -7,6 +7,7 @@
+     {                                                                                              \
+         std::clog << " [ CellId " << GetCellId() << ", bwpId " << GetBwpId() << "] ";              \
+     }
++#include "nr-ckd-hook.h"
+ #include "nr-mac-scheduler-cqi-management.h"
+ 
+ #include "nr-amc.h"
+@@ -134,6 +135,10 @@ NrMacSchedulerCQIManagement::DlCqiReported(const DlCqiInfo& info,
+     ueInfo->m_dlCqi.m_timer = expirationTime;
+     ueInfo->m_dlCqi.m_cqiType = NrMacSchedulerUeInfo::CqiInfo::WB;
+     ueInfo->m_dlCqi.m_wbCqi = info.m_wbCqi;
++    if (NrCkdHook::cqi)
++    {
++        NrCkdHook::cqi(ueInfo->m_rnti, info.m_wbCqi);
++    }
+     ueInfo->m_dlMcs =
+         std::min(static_cast<uint8_t>(GetAmcDl()->GetMcsFromCqi(ueInfo->m_dlCqi.m_wbCqi)),
+                  static_cast<uint8_t>(maxDlMcs));
+diff --git a/contrib/nr/model/nr-mac-scheduler-harq-rr.cc b/contrib/nr/model/nr-mac-scheduler-harq-rr.cc
+index 877eb60..82a9402 100644
+--- a/contrib/nr/model/nr-mac-scheduler-harq-rr.cc
++++ b/contrib/nr/model/nr-mac-scheduler-harq-rr.cc
+@@ -7,6 +7,7 @@
+     {                                                                                              \
+         std::clog << " [ CellId " << GetCellId() << ", bwpId " << GetBwpId() << "] ";              \
+     } while (false);
++#include "nr-ckd-hook.h"
+ #include "nr-mac-scheduler-harq-rr.h"
+ 
+ #include "nr-fh-control.h"
+@@ -82,6 +83,54 @@ NrMacSchedulerHarqRr::ScheduleDlHarq(
+     NS_LOG_FUNCTION(this);
+     NS_ASSERT(startingPoint->m_rbg == 0);
+     uint8_t usedSym = 0;
++    if (NrCkdHook::harqSameResources)
++    {
++        for (const auto& beam : activeDlHarq)
++        {
++            std::vector<uint16_t> done;
++            for (auto it : beam.second)
++            {
++                HarqProcess& hp = it->second;
++                auto old = hp.m_dciElement;
++                if (old->m_numSym > symAvail - usedSym ||
++                    std::find(done.begin(), done.end(), old->m_rnti) != done.end())
++                {
++                    BufferHARQFeedback(dlHarqFeedback, dlHarqToRetransmit, old->m_rnti, old->m_harqProcess);
++                    continue;
++                }
++                done.push_back(old->m_rnti);
++                hp.m_status = HarqProcess::WAITING_FEEDBACK;
++                hp.m_timer = 0;
++                auto dci = std::make_shared<DciInfoElementTdma>(old->m_rnti,
++                                                                old->m_format,
++                                                                startingPoint->m_sym,
++                                                                old->m_numSym,
++                                                                old->m_mcs,
++                                                                old->m_rank,
++                                                                old->m_precMats,
++                                                                old->m_tbSize,
++                                                                0,
++                                                                old->m_rv + 1,
++                                                                DciInfoElementTdma::DATA,
++                                                                old->m_bwpIndex,
++                                                                old->m_tpc);
++                dci->m_rbgBitmask = old->m_rbgBitmask;
++                dci->m_harqProcess = old->m_harqProcess;
++                hp.m_dciElement = dci;
++                VarTtiAllocInfo info(dci);
++                for (const auto& pdu : hp.m_rlcPduInfo)
++                {
++                    info.m_rlcPduInfo.push_back(pdu);
++                }
++                slotAlloc->m_varTtiAllocInfo.push_back(info);
++                ueMap.find(dci->m_rnti)->second->m_dlMRBRetx = dci->m_numSym * GetBandwidthInRbg();
++                startingPoint->m_sym += dci->m_numSym;
++                usedSym += dci->m_numSym;
++                slotAlloc->m_numSymAlloc += dci->m_numSym;
++            }
++        }
++        return usedSym;
++    }
+     uint8_t symPerBeam = symAvail / activeDlHarq.size();
+ 
+     NS_LOG_INFO("We have " << activeDlHarq.size() << " beams with data to RETX, each beam has "
+diff --git a/contrib/nr/model/nr-mac-scheduler-ns3.cc b/contrib/nr/model/nr-mac-scheduler-ns3.cc
+index 930fa78..33dc7a9 100644
+--- a/contrib/nr/model/nr-mac-scheduler-ns3.cc
++++ b/contrib/nr/model/nr-mac-scheduler-ns3.cc
+@@ -8,6 +8,7 @@
+         std::clog << " [ CellId " << GetCellId() << ", bwpId " << GetBwpId() << "] ";              \
+     } while (false);
+ 
++#include "nr-ckd-hook.h"
+ #include "nr-mac-scheduler-ns3.h"
+ 
+ #include "nr-fh-control.h"
+@@ -1086,6 +1087,10 @@ NrMacSchedulerNs3::ProcessHARQFeedbacks(
+         // RV number should not be greater than 3
+         NS_ASSERT(ueProcess.m_dciElement->m_rv < 4);
+         uint8_t maxHarqReTx = m_enableHarqReTx ? 3 : 0;
++        if (direction == "DL" && NrCkdHook::harq)
++        {
++            NrCkdHook::harq(rnti, harqId, ueProcess.m_dciElement->m_rv, harqFeedbackIt->IsReceivedOk(), ueProcess.m_dciElement->m_rv == maxHarqReTx);
++        }
+ 
+         if (harqFeedbackIt->IsReceivedOk() || ueProcess.m_dciElement->m_rv == maxHarqReTx)
+         {
+@@ -1409,6 +1414,16 @@ NrMacSchedulerNs3::DoScheduleDlData(PointInFTPlane* spoint,
+ {
+     NS_LOG_FUNCTION(this << symAvail);
+     NS_ASSERT(spoint->m_rbg == 0);
++    if (NrCkdHook::select)
++    {
++        for (const auto& b : activeDl)
++        {
++            for (const auto& u : b.second)
++            {
++                u.first->m_dlMcs = NrCkdHook::select(u.first->m_rnti, u.first->m_dlCqi.m_wbCqi, u.first->m_dlMcs);
++            }
++        }
++    }
+     BeamSymbolMap symPerBeam = AssignDLRBG(symAvail, activeDl);
+     GetFirst GetBeam;
+     uint8_t usedSym = 0;
+@@ -1490,6 +1505,12 @@ NrMacSchedulerNs3::DoScheduleDlData(PointInFTPlane* spoint,
+ 
+             ue.first->m_dlHarq.Insert(&id, harqProcess);
+             ue.first->m_dlHarq.Get(id).m_dciElement->m_harqProcess = id;
++            static uint64_t served = 0;
++            ue.first->m_dlServed = ++served;
++            if (NrCkdHook::dci)
++            {
++                NrCkdHook::dci(dci->m_rnti, id, dci->m_mcs, dci->m_numSym, dci->m_tbSize);
++            }
+ 
+             // distribute tbsize among the LCs of the UE
+             // distributedBytes size is equal to the number of LCs
+@@ -1682,6 +1703,8 @@ NrMacSchedulerNs3::DoScheduleUlData(PointInFTPlane* spoint,
+             HarqProcess harqProcess(true, HarqProcess::WAITING_FEEDBACK, 0, dci);
+             uint8_t id;
+             ue.first->m_ulHarq.Insert(&id, harqProcess);
++            static uint64_t servedUl = 0;
++            ue.first->m_ulServed = ++servedUl;
+ 
+             ue.first->m_ulHarq.Get(id).m_dciElement->m_harqProcess = id;
+ 
+diff --git a/contrib/nr/model/nr-mac-scheduler-ue-info-rr.h b/contrib/nr/model/nr-mac-scheduler-ue-info-rr.h
+index e4dba96..beb4bd7 100644
+--- a/contrib/nr/model/nr-mac-scheduler-ue-info-rr.h
++++ b/contrib/nr/model/nr-mac-scheduler-ue-info-rr.h
+@@ -49,6 +49,10 @@ class NrMacSchedulerUeInfoRR : public NrMacSchedulerUeInfo
+     static bool CompareUeWeightsDl(const NrMacSchedulerNs3::UePtrAndBufferReq& lue,
+                                    const NrMacSchedulerNs3::UePtrAndBufferReq& rue)
+     {
++        if (lue.first->m_dlRBG.size() == rue.first->m_dlRBG.size())
++        {
++            return lue.first->m_dlServed < rue.first->m_dlServed;
++        }
+         return (lue.first->m_dlRBG.size() < rue.first->m_dlRBG.size());
+     }
+ 
+@@ -68,6 +72,10 @@ class NrMacSchedulerUeInfoRR : public NrMacSchedulerUeInfo
+     static bool CompareUeWeightsUl(const NrMacSchedulerNs3::UePtrAndBufferReq& lue,
+                                    const NrMacSchedulerNs3::UePtrAndBufferReq& rue)
+     {
++        if (lue.first->m_ulRBG.size() == rue.first->m_ulRBG.size())
++        {
++            return lue.first->m_ulServed < rue.first->m_ulServed;
++        }
+         return (lue.first->m_ulRBG.size() < rue.first->m_ulRBG.size());
+     }
+ };
+diff --git a/contrib/nr/model/nr-mac-scheduler-ue-info.h b/contrib/nr/model/nr-mac-scheduler-ue-info.h
+index a708ba3..9985f60 100644
+--- a/contrib/nr/model/nr-mac-scheduler-ue-info.h
++++ b/contrib/nr/model/nr-mac-scheduler-ue-info.h
+@@ -271,6 +271,8 @@ class NrMacSchedulerUeInfo
+     std::vector<uint8_t> m_ulSym;  //!< Corresponding symbol of m_ulRBG in this slot
+ 
+     uint8_t m_dlMcs{0}; //!< DL MCS
++    uint64_t m_dlServed{0}; //!< order of the last new DL assignment (round robin across slots)
++    uint64_t m_ulServed{0}; //!< same for UL
+     std::optional<uint8_t>
+         m_fhMaxMcsAssignable; //!< Maximum DL MCS assignable due to FH limitations
+     uint8_t m_ulMcs{0};       //!< UL MCS
+diff --git a/contrib/nr/model/nr-ue-phy.cc b/contrib/nr/model/nr-ue-phy.cc
+index feebca2..1baf492 100644
+--- a/contrib/nr/model/nr-ue-phy.cc
++++ b/contrib/nr/model/nr-ue-phy.cc
+@@ -10,6 +10,7 @@
+         std::clog << " [ CellId " << GetCellId() << ", bwpId " << GetBwpId() << "] ";              \
+     } while (false);
+ 
++#include "nr-ckd-hook.h"
+ #include "nr-ue-phy.h"
+ 
+ #include "beam-manager.h"
+@@ -1277,6 +1278,10 @@ NrUePhy::GenerateDlCqiReport(const SpectrumValue& sinr)
+     if (m_ulConfigured && (m_rnti > 0) && m_receptionEnabled)
+     {
+         m_dlDataSinrTrace(GetCellId(), m_rnti, ComputeAvgSinr(sinr), GetBwpId());
++        if (NrCkdHook::sinr)
++        {
++            NrCkdHook::sinr(m_rnti, sinr);
++        }
+ 
+         if (Simulator::Now() > m_wbCqiLast)
+         {
+diff --git a/contrib/nr/utils/channels/trace-based/traces-spectrum-propagation-loss-model.cc b/contrib/nr/utils/channels/trace-based/traces-spectrum-propagation-loss-model.cc
+index fcf4510..4a85168 100644
+--- a/contrib/nr/utils/channels/trace-based/traces-spectrum-propagation-loss-model.cc
++++ b/contrib/nr/utils/channels/trace-based/traces-spectrum-propagation-loss-model.cc
+@@ -23,6 +23,7 @@
+  * Modified by NIST <tanguy.ropitault@nist.gov>
+  */
+ 
++#include "ns3/nr-ckd-hook.h"
+ #include "traces-spectrum-propagation-loss-model.h"
+ 
+ #include "ns3/double.h"
+@@ -210,6 +211,11 @@ TracesSpectrumPropagationLossModel::CalcBeamformingGain(
+ 
+     // Calculate Doppler factor based on current time and frequency
+     double slotTime = Simulator::Now().GetSeconds();
++    const double deg = NrCkdHook::traceStep > 0 ? 1. : M_PI / 180;
++    if (NrCkdHook::traceStep > 0)
++    {
++        slotTime = std::fmod(slotTime, NrCkdHook::traceStep);
++    }
+     double factor = 2 * M_PI * slotTime * GetFrequency() / 3e8;
+     PhasedArrayModel::ComplexVector doppler(numCluster);
+ 
+@@ -224,7 +230,7 @@ TracesSpectrumPropagationLossModel::CalcBeamformingGain(
+     NS_ASSERT(numCluster <= longTerm.GetSize());
+ 
+     // Check if channel parameters were generated in the same direction as the channel matrix
+-    bool isSameDirection = (channelParams->m_nodeIds == channelMatrix->m_nodeIds);
++    bool isSameDirection = NrCkdHook::traceStep > 0 || (channelParams->m_nodeIds == channelMatrix->m_nodeIds);
+ 
+     // Extract angle vectors based on direction
+     MatrixBasedChannelModel::DoubleVector zoa;
+@@ -259,12 +265,12 @@ TracesSpectrumPropagationLossModel::CalcBeamformingGain(
+ 
+         // Calculate Doppler shift including velocity components and scatter terms
+         double tempDoppler =
+-            factor * ((sin(zoa[cIndex] * M_PI / 180) * cos(aoa[cIndex] * M_PI / 180) * uSpeed.x +
+-                       sin(zoa[cIndex] * M_PI / 180) * sin(aoa[cIndex] * M_PI / 180) * uSpeed.y +
+-                       cos(zoa[cIndex] * M_PI / 180) * uSpeed.z) +
+-                      (sin(zod[cIndex] * M_PI / 180) * cos(aod[cIndex] * M_PI / 180) * sSpeed.x +
+-                       sin(zod[cIndex] * M_PI / 180) * sin(aod[cIndex] * M_PI / 180) * sSpeed.y +
+-                       cos(zod[cIndex] * M_PI / 180) * sSpeed.z) +
++            factor * ((sin(zoa[cIndex] * deg) * cos(aoa[cIndex] * deg) * uSpeed.x +
++                       sin(zoa[cIndex] * deg) * sin(aoa[cIndex] * deg) * uSpeed.y +
++                       cos(zoa[cIndex] * deg) * uSpeed.z) +
++                      (sin(zod[cIndex] * deg) * cos(aod[cIndex] * deg) * sSpeed.x +
++                       sin(zod[cIndex] * deg) * sin(aod[cIndex] * deg) * sSpeed.y +
++                       cos(zod[cIndex] * deg) * sSpeed.z) +
+                       2 * alpha * D);
+         doppler[cIndex] = std::complex<double>(cos(tempDoppler), sin(tempDoppler));
+     }
+@@ -426,6 +432,12 @@ TracesSpectrumPropagationLossModel::DoCalcRxPowerSpectralDensity(
+ 
+     // Get channel information and calculate beamforming gain
+     Ptr<SpectrumValue> newPsd = Copy<SpectrumValue>(rxParams->psd);
++    if (NrCkdHook::traceStep > 0 && a->GetObject<Node>()->GetId() != 0 && b->GetObject<Node>()->GetId() != 0)
++    {
++        *newPsd = 0.0; // no trace between two users; node 0 is the gNB
++        rxParams->psd = newPsd;
++        return rxParams;
++    }
+     Ptr<const MatrixBasedChannelModel::ChannelMatrix> channelMatrix =
+         m_channelModel->GetChannel(a, b, aPhasedArrayModel, bPhasedArrayModel);
+     Ptr<const MatrixBasedChannelModel::ChannelParams> channelParams =
+@@ -433,13 +445,15 @@ TracesSpectrumPropagationLossModel::DoCalcRxPowerSpectralDensity(
+     PhasedArrayModel::ComplexVector longTerm =
+         GetLongTerm(channelMatrix, aPhasedArrayModel, bPhasedArrayModel);
+ 
++    // traces are stored from the gNB (node 0) to the user, so an uplink swaps the speeds
++    const bool up = NrCkdHook::traceStep > 0 && a->GetObject<Node>()->GetId() != 0;
+     // Apply beamforming gain including Doppler effects and propagation delays
+     newPsd = CalcBeamformingGain(newPsd,
+                                  longTerm,
+                                  channelMatrix,
+                                  channelParams,
+-                                 a->GetVelocity(),
+-                                 b->GetVelocity());
++                                 up ? b->GetVelocity() : a->GetVelocity(),
++                                 up ? a->GetVelocity() : b->GetVelocity());
+ 
+     // Calculate total received power by integrating over all frequency bands
+     double rxPowerTotal = 0.0;
+@@ -456,6 +470,17 @@ TracesSpectrumPropagationLossModel::DoCalcRxPowerSpectralDensity(
+ 
+     // Update the received signal parameters with the new PSD
+     rxParams->psd = newPsd;
++    if (NrCkdHook::traceStep > 0)
++    {
++        // one port: the receiver expects |H|^2 to be the received PSD, as in ThreeGppSpectrumPropagationLossModel.
++        // Without this, NrSpectrumPhy builds H from rxPsd / txPsd and the SINR is too high by 1 / txPsd.
++        auto H = Create<MatrixBasedChannelModel::Complex3DVector>(1, 1, newPsd->GetValuesN());
++        for (size_t i = 0; i < newPsd->GetValuesN(); i++)
++        {
++            H->Elem(0, 0, i) = std::sqrt((*newPsd)[i]);
++        }
++        rxParams->spectrumChannelMatrix = H;
++    }
+     return rxParams;
+ }
+ 

@@ -1,0 +1,4 @@
+   learned system (obs=True), error on logged transitions: queue 0.0007 load 0.0006 cost 0.0022
+RES seed 17 G 3 wm_obs | logged: queue p50 0.000 p99 22.60 max 97.5, share moved mean 0.202
+RES   its own teacher       true cost 0.3908 | one-step predicted cost 0.0947 | cost in model rollout 0.0951 | one-step queue bias +0.0003 |abs| 0.0010 ; when queue>1: bias -0.001 (share 0.093) | true queue mean 1.452, model-rollout queue mean 1.457 | share moved 0.156
+RES   intervention teacher  true cost 0.2400 | one-step predicted cost 0.1629 | cost in model rollout 0.1635 | one-step queue bias +0.0006 |abs| 0.0012 ; when queue>1: bias +0.000 (share 0.107) | true queue mean 0.829, model-rollout queue mean 0.842 | share moved 0.210

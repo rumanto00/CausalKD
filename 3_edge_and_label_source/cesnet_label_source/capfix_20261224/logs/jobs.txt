@@ -1,0 +1,18 @@
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python hid_ckd.py 17 htest/g3_s17_wm_rule 3 wm_rule:1 > htest/g3_s17_wm_rule.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python hid_ckd.py 17 htest/g3_s17_wm_obs 3 wm_obs:1 > htest/g3_s17_wm_obs.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python hid_ckd.py 18 htest/g3_s18_wm_rule 3 wm_rule:1 > htest/g3_s18_wm_rule.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python hid_ckd.py 18 htest/g3_s18_wm_obs 3 wm_obs:1 > htest/g3_s18_wm_obs.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python hid_ckd.py 19 htest/g3_s19_wm_rule 3 wm_rule:1 > htest/g3_s19_wm_rule.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python hid_ckd.py 19 htest/g3_s19_wm_obs 3 wm_obs:1 > htest/g3_s19_wm_obs.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python hid_ckd.py 17 htest/g1_s17_wm_rule 1 wm_rule:1 > htest/g1_s17_wm_rule.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python hid_ckd.py 17 htest/g1_s17_wm_obs 1 wm_obs:1 > htest/g1_s17_wm_obs.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python hid_ckd.py 18 htest/g1_s18_wm_rule 1 wm_rule:1 > htest/g1_s18_wm_rule.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python hid_ckd.py 18 htest/g1_s18_wm_obs 1 wm_obs:1 > htest/g1_s18_wm_obs.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python hid_ckd.py 19 htest/g1_s19_wm_rule 1 wm_rule:1 > htest/g1_s19_wm_rule.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python hid_ckd.py 19 htest/g1_s19_wm_obs 1 wm_obs:1 > htest/g1_s19_wm_obs.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python log_ckd2.py 17 nets/s17_c wm_rule:1 wm_rule > nets/s17_c.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python log_ckd2.py 17 nets/s17_d wm_noisy:1 > nets/s17_d.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python log_ckd2.py 18 nets/s18_c wm_rule:1 wm_rule > nets/s18_c.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python log_ckd2.py 18 nets/s18_d wm_noisy:1 > nets/s18_d.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python log_ckd2.py 19 nets/s19_c wm_rule:1 wm_rule > nets/s19_c.log 2>&1
+/home/rumanto/venvs/nexora-ckd-cu128/bin/python log_ckd2.py 19 nets/s19_d wm_noisy:1 > nets/s19_d.log 2>&1

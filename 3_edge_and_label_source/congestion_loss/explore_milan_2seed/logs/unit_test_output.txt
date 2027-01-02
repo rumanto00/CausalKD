@@ -1,0 +1,18 @@
+A1 flow/queue input shapes accepted                        PASS 
+A2 total is scalar                                         PASS shape=()
+A3 terms dict has 4 finite floats                          PASS 
+B1 zero-weight total BITWISE == kd_loss                    PASS total0=0.12300000339746475 kd=0.12300000339746475
+B2 zero-weight total == locked kd formula input            PASS 
+C1 grad(student_flows) exists, finite, nonzero             PASS |g|=3.913e+00
+C2 teacher_flows gets NO grad (detached)                   PASS 
+C3 grad through differentiable queue_step -> keep/l/r all finite, nonzero PASS 
+C4 queue_after itself differentiable w.r.t. student flows  PASS 
+C5 zero-weight control still bitwise with queue path       PASS 
+D1 ring_flows diagonal == keep                             PASS 
+D2 ring_flows left/right off-diagonals == l/r              PASS 
+D3 ring_flows all other entries exactly 0                  PASS 
+D4 flow row sums + q == stage step 'last' (max|d|=1.19e-07) PASS 
+D5 ring_step_queue == stage step queue (max|d|=0.00e+00)   PASS 
+B3 unsqueeze(-2) weights destination columns per spec      PASS 
+
+0 checks failed

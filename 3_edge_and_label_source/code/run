@@ -1,0 +1,23 @@
+
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+RESULTS="${RESULTS_DIR:-/results}"
+
+mkdir -p "$RESULTS"
+
+
+
+cd "$ROOT"
+
+python3 check.py | tee "$RESULTS/check_out.txt"
+
+diff -u expected.txt "$RESULTS/check_out.txt"
+
+python3 rerun.py | tee "$RESULTS/rerun_out.txt"
+

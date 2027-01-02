@@ -1,0 +1,4 @@
+policy,mean_delay_tti,p95_delay_tti,drop_share,d_mean_delay_tti,d_p95_delay_tti,cells_harmed,ues_harmed,cio_minus3dB,cio_0dB,cio_plus3dB
+no_mlb,161.60,812.03,0.0000,+0.000,+0.00,0/567,0/5700,0.000,1.000,0.000
+mlb_rule,150.94,753.10,0.0000,-10.662,-62.20,380/567,2757/5700,0.223,0.582,0.195
+mlb_rule_backlog,144.22,761.69,0.0000,-17.388,-52.84,378/567,2791/5700,0.045,0.545,0.410

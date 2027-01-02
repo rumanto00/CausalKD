@@ -1,0 +1,8 @@
+eps02_big {'n_packets': 14350000, 'teacher_mae_vs_paired': 0.27126824855804443, 'argmax_agree_vs_paired': 0.4050000011920929}
+eps02_explore {'n_packets': 287323, 'teacher_mae_vs_paired': 0.21048207581043243, 'argmax_agree_vs_paired': 0.4749999940395355}
+eps20_log {'n_packets': 1500000, 'teacher_mae_vs_paired': 0.21756093204021454, 'argmax_agree_vs_paired': 0.5550000071525574}
+{'partial_corr_mcs_hidden': 0.14673325082481586, 'n_explored': 287323, 'partial_corr_explored_only': 0.0006231662229169944} {'partial_corr_mcs_hidden': 0.06170984324856113, 'n_explored': 299940}
+ckd            cell +0.0678 | student +0.0251 | others -0.0082 harmed 31/160
+eps02_big      cell -0.0043 | student +0.0307 | others -0.0318 harmed 120/160
+eps02_explore  cell +0.0394 | student -0.0021 | others +0.0120 harmed 1/160
+eps20_log      cell +0.0706 | student +0.0213 | others -0.0037 harmed 22/160

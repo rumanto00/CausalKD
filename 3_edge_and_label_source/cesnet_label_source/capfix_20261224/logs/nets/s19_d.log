@@ -1,0 +1,3 @@
+noisy logged cost 0.0332 share of steps with movement 0.171
+   learned system, error on logged transitions: queue 0.0079 load 0.0275 cost 0.0019
+wm_noisy:1     own validation 0.0210 | true cost on held-out donor rings: teacher 0.0175 student 0.0177 | 1069s

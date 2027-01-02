@@ -1,0 +1,3 @@
+logs: cost 0.4521, corr(hidden load, share moved) 0.533
+   learned system (obs=False), error on logged transitions: queue 0.0500 load 0.0009 cost 0.0020
+wm_rule:1    own validation 0.0513 | true cost on held-out donor rings: teacher 0.6175 student 0.5927 | 2087s

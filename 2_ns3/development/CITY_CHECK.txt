@@ -1,0 +1,11 @@
+Scene files of Sionna RT: when were they last read? (file system 'relatime': the first read after installation moves the access time)
+san_francisco: 4736 files, read since installation: 0
+florence: 2640 files, read since installation: 0
+munich: 2368 files, read since installation: 2368
+etoile: 566 files, read since installation: 566
+Files under WORK (own scripts, logs, traces) that name each city:
+san_francisco:
+WORK/results/lena/PREREG_LENA_DRAFT.md
+florence:
+Trace folders that exist:
+e200 e201 e202 e203 e204 e205 e206 e207 e208 e209 e210 e211 e212 e213 e214 e215 m1 m2 m3 m4 m5 m6 

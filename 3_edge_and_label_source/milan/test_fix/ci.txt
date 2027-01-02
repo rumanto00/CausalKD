@@ -1,0 +1,19 @@
+load 1.6 ckd-own +0.0016 [+0.0013, +0.0019] | ckd-direct +0.0008 [+0.0008, +0.0009]
+   harmed: constrained ckd [40, 35, 37, 36, 37] own [182, 169, 231, 131, 106]
+   rule     backlog   0.12 min | mean site p95   0.58 min | worst site p95     11.4 min (median over seeds) | fwd 0.017
+   own      backlog   0.08 min | mean site p95   0.29 min | worst site p95     10.1 min (median over seeds) | fwd 0.102
+   ckd      backlog   0.08 min | mean site p95   0.23 min | worst site p95     10.2 min (median over seeds) | fwd 0.055
+   ckd_mu10 backlog   0.10 min | mean site p95   0.37 min | worst site p95     20.6 min (median over seeds) | fwd 0.038
+load 1.7 ckd-own +0.0021 [+0.0017, +0.0025] | ckd-direct +0.0009 [+0.0009, +0.0010]
+   harmed: constrained ckd [56, 56, 53, 54, 53] own [92, 79, 115, 57, 60]
+   rule     backlog   0.44 min | mean site p95   2.72 min | worst site p95     29.5 min (median over seeds) | fwd 0.033
+   own      backlog   0.32 min | mean site p95   1.89 min | worst site p95     37.7 min (median over seeds) | fwd 0.134
+   ckd      backlog   0.31 min | mean site p95   1.73 min | worst site p95     40.0 min (median over seeds) | fwd 0.086
+   ckd_mu10 backlog   0.36 min | mean site p95   2.16 min | worst site p95     64.2 min (median over seeds) | fwd 0.054
+load 1.8 ckd-own +0.0032 [+0.0024, +0.0040] | ckd-direct +0.0011 [+0.0009, +0.0014]
+   harmed: constrained ckd [105, 105, 99, 102, 97] own [65, 59, 68, 47, 52]
+   rule     backlog   1.44 min | mean site p95   8.75 min | worst site p95     63.0 min (median over seeds) | fwd 0.045
+   own      backlog   1.17 min | mean site p95   7.28 min | worst site p95     84.5 min (median over seeds) | fwd 0.174
+   ckd      backlog   1.15 min | mean site p95   7.02 min | worst site p95     93.4 min (median over seeds) | fwd 0.141
+   ckd_mu10 backlog   1.30 min | mean site p95   8.48 min | worst site p95    127.1 min (median over seeds) | fwd 0.068
+{'R1': 'MET', 'R2': 'MET', 'R3': 'NOT MET', 'R5': 'MET'}

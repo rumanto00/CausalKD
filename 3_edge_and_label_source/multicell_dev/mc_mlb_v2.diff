@@ -1,0 +1,198 @@
+--- ../causalkd_multicell_dev_fix_20261223/mc_mlb_fix.py	2026-12-23 00:27:25.708945019 +0700
++++ mc_mlb_v2.py	2026-12-23 01:09:10.912371053 +0700
+@@ -1,26 +1,24 @@
+-"""DEV-ONLY fix copy of mc_mlb.py (19 Dec 2026 version), 23 Dec 2026, dir causalkd_multicell_dev_fix_20261223.
+-Diffs vs mc_mlb.py (all DEV-ONLY, not preregistered):
+-  FIX-1 train_students z(): divide by std of the CENTERED values ((y - y.mean(1)).std()),
+-       not the global uncentered y.std(); raw vs centered std printed and recorded (Z_STATS).
+-  FIX-2 ACT overridable via env ACTDB (comma dB list) for the arrival-rate x ACT gate sweep;
+-       A0 recomputed as the 0 dB index instead of the hardcoded 2.
+-  FIX-3 evaluate() CIO-usage histogram matches CIO values to ACT entries instead of assuming
+-       uniform 3 dB spacing (needed for ACT=[-9,-6,0,3]); also robust for any ACT set.
+-Original mc_mlb.py in causalkd_multicell_20261219/ is NOT modified.
+-
+-Multi-cell mobility load balancing with bursty traffic and hotspots (review item M2, last attempt agreed with the PI on 19 Dec 2026).
+-Network: 19 sites x 3 sectors = 57 cells, 3GPP TR 38.901 UMi street canyon (ISD 200 m, 3.5 GHz, 44 dBm, 20 MHz, NF 9 dB), 3-sector antenna,
+-shadowing, LOS probability, wraparound, Rayleigh block fading per TTI. Decoding: the Sionna SYS TBLER table of the shared cell (25 MCS).
+-Users: 570 per drop; 1/3 uniform over the layout, 2/3 in hotspots (one hotspot of radius 40 m in each of 19 randomly chosen cells),
+-following the clustered-UE idea of 3GPP TR 36.814 configuration 4b. Traffic: Poisson packet arrivals per UE (non-full buffer); a cell
+-transmits in a TTI only if one of its UEs has data, so moving load also changes interference. Scheduler: proportional fair among UEs
+-with data. OLLA with 10% BLER target.
+-Action of each cell every epoch (20 TTIs), from local inputs: cell individual offset CIO in {-6, -3, 0, +3} dB (UE served by max RSRP+CIO).
+-Cost: queued data (backlog). Own-effect label = mean backlog of the UEs the acting cell serves; system-wide label = backlog of all UEs.
+-Labels by paired intervention over a horizon of H = 5 epochs: the acting cell takes action a in the first epoch, then every cell follows
+-its policy; all forks share the same random draws.
+-Modes: GATE=1 evaluates only the rules (environment validity gate; no learning). Otherwise full training + evaluation.
+-Run: [GATE=1] python3 mc_mlb.py SEED OUT.json [GPU]"""
++"""DEV-ONLY principled redesign copy of mc_mlb_fix.py (23 Dec 2026), dir causalkd_multicell_redesign_20261223.
++Base: causalkd_multicell_dev_fix_20261223/mc_mlb_fix.py (mc_mlb.py + FIX-1 centered z(), FIX-2 ACTDB env, FIX-3 argmin
++CIO histogram). All changes below are DEV-ONLY (dev seed 996 only), not preregistered; the 19 Dec and 23 Dec fix dirs are
++NOT modified. Report exact numbers honestly (win / tie / loss), no seed cherry-picking.
++  V2-1 (X2/Xn neighbor load reports): feats() input dim d=4 -> d=6. For each cell the neighbor set = the cells that are
++      the strongest alternative (2nd-highest RSRP+CIO) of that cell's handover-boundary UEs (top-2 gap < 6 dB); a cell
++      with no boundary UE falls back to its strongest adjacent cell (max summed channel gain from its served UEs). Two
++      local-report features are added: log1p(mean_neighbor_backlog)/8 and log1p(max_neighbor_backlog)/8, so the controller
++      sees neighbor load as in the edge/ring setting.
++  V2-2 (standard MLB action range): default ACT = [-3, 0, +3] dB (extreme -6 dB removed). Rules push/pull use the most
++      negative / most positive ACT entry (argmin/argmax of ACT); A0 stays the 0 dB index. FIX-3 argmin CIO histogram kept.
++  V2-3 (queue-scale label horizon): H = 15 epochs (300 TTI), configurable via env H (was hardcoded 5), so paired
++      intervention labels capture queue-drain dynamics.
++  V2-4 (clean safety term): the ckd_safe own-backlog penalty is DROPPED (it punished healthy offloading). New target
++      ckd_tail with label = system mean cell backlog + 0.5 * max cell backlog over the same horizon (congestion-fairness
++      tail). collect() additionally records per-cell backlog sums; the label is selected BEFORE z() centering (one
++      Z_STATS entry per key/round instead of the old triple dict-literal evaluation, which logged stale labels).
++Evaluated policies (DEV): no_mlb, mlb_rule, mlb_rule_backlog, kd_own, ckd, ckd_tail, sys_bandit_eq (sys_bandit_1x and
++ckd_safe dropped from the DEV comparison; the sys_bandit_eq budget formula 2*H*NA*EP is unchanged).
++SELFCHECK=1: 2-drop feature/normalization sanity check (shapes, Xn features non-zero, centered z std, NaN/index check).
++Run: [SELFCHECK=1|GATE=1] python3 mc_mlb_v2.py SEED OUT.json [GPU]   (env: LAM, NDROP, EP, NEVAL, H, ACTDB)"""
+ import os, sys, json, math, time, numpy as np, torch, torch.nn as nn
+ SEED, OUT = int(sys.argv[1]), sys.argv[2]; dev = torch.device("cuda:%s" % (sys.argv[3] if len(sys.argv) > 3 else "1"))
+ torch.manual_seed(SEED); np.random.seed(SEED); t0 = time.time()
+@@ -28,8 +26,10 @@
+ SD = torch.tensor(L["sinr_db"], dtype=torch.float32, device=dev); TB = torch.tensor(L["tbler"], dtype=torch.float32, device=dev)
+ RATE = torch.tensor(L["rate"], dtype=torch.float32, device=dev); NM = len(L["rate"])
+ ISD, HBS, HUT, FC, PTX, NOISE = 200., 10., 1.5, 3.5, 44., -174 + 10 * math.log10(20e6) + 9
+-NS, NC, NU, TTI, H = 19, 57, 570, 20, 5
+-ACT = torch.tensor([float(x) for x in os.environ.get("ACTDB", "-6,-3,0,3").split(",")], device=dev); NA = len(ACT); A0 = int(torch.argmin(ACT.abs()))  # FIX-2/FIX-3: 0 dB action index
++NS, NC, NU, TTI = 19, 57, 570, 20; H = int(os.environ.get("H", "15"))                                       # V2-3: queue-scale horizon, env-configurable
++ACT = torch.tensor([float(x) for x in os.environ.get("ACTDB", "-3,0,3").split(",")], device=dev); NA = len(ACT); A0 = int(torch.argmin(ACT.abs()))  # V2-2: default [-3,0,3]; 0 dB index
++PUSH, PULL = int(torch.argmin(ACT)), int(torch.argmax(ACT))                                                # V2-2: strongest offload / strongest attraction entries
++EYE = torch.eye(NC, device=dev).bool()
+ Z_STATS = []                                                                                      # FIX-1: raw vs centered std per z() call
+ LAM = float(os.environ.get("LAM", "0.10"))        # mean arrival per UE per TTI, in bits per resource element (the unit of the TBLER table rate)
+ BCAP = 200.                                       # buffer cap per UE (arrivals beyond it are dropped and counted)
+@@ -87,9 +87,19 @@
+         s.assoc(cio); n = s.nue.clamp(min=1)
+         P = s.G; S = (P * s.mask).sum(-1); gs = 10 * torch.log10(S / (P.sum(-1) - S + NOISE_MW))          # worst-case (all cells on) SINR
+         m_sinr = (gs[:, :, None] * s.mask).sum(1) / n
+-        top2 = (s.Gdb + cio[:, None, :]).topk(2, -1).values; edge = ((top2[..., 0] - top2[..., 1]) < 6).float()
+-        n_edge = (edge[:, :, None] * s.mask).sum(1); bl = (s.buf[:, :, None] * s.mask).sum(1)
+-        return torch.stack([m_sinr / 30, s.nue / 30, n_edge / 30, torch.log1p(bl) / 8], -1)
++        top2 = (s.Gdb + cio[:, None, :]).topk(2, -1); j2 = top2.indices[..., 1]                            # strongest alternative cell per UE
++        edge = ((top2.values[..., 0] - top2.values[..., 1]) < 6).float()
++        n_edge = (edge[:, :, None] * s.mask).sum(1); bl = (s.buf[:, :, None] * s.mask).sum(1)              # per-cell backlog, B x C
++        # V2-1: X2/Xn neighbor set = strongest alternatives of this cell's handover-boundary UEs; cells with no boundary
++        # UE fall back to their strongest adjacent cell (max summed channel gain from their served UEs).
++        e_c = edge[:, :, None] * s.mask.float()                                                            # boundary weight per (UE, serving cell)
++        W = torch.zeros(s.B, NC, NC, device=dev).scatter_add_(2, j2[:, None, :].expand(-1, NC, -1), e_c.transpose(1, 2))
++        adj = torch.einsum("buc,buj->bcj", s.mask.float(), s.G).masked_fill(EYE, -1.)                      # coupling serving(c) -> candidate(j)
++        fb = adj.argmax(-1)
++        nbset = (W > 0) | (torch.nn.functional.one_hot(fb, NC).bool() & (W.sum(2) == 0).unsqueeze(-1))
++        mean_nb = (nbset.float() * bl[:, None, :]).sum(2) / nbset.float().sum(2).clamp(min=1)
++        max_nb = torch.where(nbset, bl[:, None, :], torch.full_like(bl[:, None, :], -1.)).max(2).values
++        return torch.stack([m_sinr / 30, s.nue / 30, n_edge / 30, torch.log1p(bl) / 8, torch.log1p(mean_nb) / 8, torch.log1p(max_nb) / 8], -1)  # d=6
+     def epoch(s, cio, gen):
+         """TTI TTIs with CIO cio; returns per-UE mean backlog over the epoch, bits delivered, bits dropped"""
+         s.assoc(cio); bl_sum = torch.zeros(s.B, NU, device=dev); deliv = torch.zeros(s.B, NU, device=dev); drop = torch.zeros(s.B, NU, device=dev)
+@@ -116,7 +126,7 @@
+             bl_sum += s.buf
+         return bl_sum / TTI, deliv, drop
+ 
+-def mlp(h, d=4): return nn.Sequential(nn.Linear(d, h), nn.ReLU(), nn.Linear(h, h), nn.ReLU(), nn.Linear(h, NA)).to(dev)
++def mlp(h, d=6): return nn.Sequential(nn.Linear(d, h), nn.ReLU(), nn.Linear(h, h), nn.ReLU(), nn.Linear(h, NA)).to(dev)  # V2-1: d=6
+ def fit(net, X, Y, it=4000):
+     o = torch.optim.Adam(net.parameters(), 3e-3)
+     for _ in range(it):
+@@ -125,9 +135,9 @@
+ def policy(net):
+     if net is None: return lambda F: torch.full(F.shape[:2], A0, dtype=torch.long, device=dev)
+     if net == "mlb_rule":            # threshold MLB on own load: busy cells push UEs out, light cells pull UEs in
+-        return lambda F: torch.where(F[..., 1] * 30 > 14, 1, torch.where(F[..., 1] * 30 < 6, 3, A0)).long()
++        return lambda F: torch.where(F[..., 1] * 30 > 14, PUSH, torch.where(F[..., 1] * 30 < 6, PULL, A0)).long()   # V2-2: ACT-entry indices
+     if net == "mlb_rule_backlog":    # threshold MLB on own backlog
+-        return lambda F: torch.where(F[..., 3] * 8 > 5, 1, torch.where(F[..., 3] * 8 < 2, 3, A0)).long()
++        return lambda F: torch.where(F[..., 3] * 8 > 5, PUSH, torch.where(F[..., 3] * 8 < 2, PULL, A0)).long()
+     return lambda F: net(F).argmax(-1)
+ def act_of(N, pol):
+     cio = torch.zeros(N.B, NC, device=dev)
+@@ -135,26 +145,27 @@
+     return N.feats(cio), cio
+ 
+ def collect(pol, n_drop, epochs, g, gen, warm=10):
+-    N = Net([layout(g) for _ in range(n_drop)]); X, own, tot = [], [], []
++    N = Net([layout(g) for _ in range(n_drop)]); X, own, tot, cell = [], [], [], []
+     for e in range(warm + epochs):
+         F, cio = act_of(N, pol)
+         if e < warm: N.epoch(cio, gen); continue
+         c = torch.tensor(g.integers(0, NC, N.B), device=dev); st = N.state(); gs = gen.get_state(); res = []
+         for a in range(NA):
+             N.set_state(st); gen.set_state(gs); c2 = cio.clone(); c2[torch.arange(N.B), c] = ACT[a]
+-            bl, _, _ = N.epoch(c2, gen); m_c = N.mask[torch.arange(N.B), :, c]; o_ = (bl * m_c).sum(1) / m_c.sum(1).clamp(min=1); t_ = bl.sum(1)
++            bl, _, _ = N.epoch(c2, gen); m_c = N.mask[torch.arange(N.B), :, c]; o_ = (bl * m_c).sum(1) / m_c.sum(1).clamp(min=1); t_ = bl.sum(1); cb_ = (bl[:, :, None] * N.mask).sum(1)
+             for _ in range(H - 1):
+-                _, ci = act_of(N, pol); bl, _, _ = N.epoch(ci, gen); o_ = o_ + (bl * m_c).sum(1) / m_c.sum(1).clamp(min=1); t_ = t_ + bl.sum(1)
+-            res.append((-o_, -t_))
++                _, ci = act_of(N, pol); bl, _, _ = N.epoch(ci, gen); o_ = o_ + (bl * m_c).sum(1) / m_c.sum(1).clamp(min=1); t_ = t_ + bl.sum(1); cb_ = cb_ + (bl[:, :, None] * N.mask).sum(1)
++            res.append((-o_, -t_, -cb_))
+         N.set_state(st); gen.set_state(gs); N.epoch(cio, gen)
+-        X.append(F[torch.arange(N.B), c]); own.append(torch.stack([r[0] for r in res], 1)); tot.append(torch.stack([r[1] for r in res], 1))
+-    return torch.cat(X), torch.cat(own), torch.cat(tot)
++        X.append(F[torch.arange(N.B), c]); own.append(torch.stack([r[0] for r in res], 1)); tot.append(torch.stack([r[1] for r in res], 1)); cell.append(torch.stack([r[2] for r in res], 1))
++    return torch.cat(X), torch.cat(own), torch.cat(tot), torch.cat(cell)   # V2-4: per-cell backlog totals for the tail label
+ 
+ def bandit(pol_others, n_drop, epochs, g, gen, eps=.1, warm=10):
+     N = Net([layout(g) for _ in range(n_drop)]); net = mlp(16); o = torch.optim.Adam(net.parameters(), 3e-3); X, A, R = [], [], []
+     for e in range(warm + epochs):
+         F, cio = act_of(N, pol_others)
+         if e < warm: N.epoch(cio, gen); continue
++        if (e - warm) % 2000 == 0: print("bandit epoch %d/%d %.0fs" % (e - warm, epochs, time.time() - t0), flush=True)
+         c = torch.tensor(g.integers(0, NC, N.B), device=dev); x = F[torch.arange(N.B), c]
+         with torch.no_grad(): a = net(x).argmax(-1)
+         a = torch.where(torch.rand(N.B, device=dev) < eps, torch.randint(0, NA, (N.B,), device=dev), a)
+@@ -166,18 +177,20 @@
+         l = ((p - Rc[i]) ** 2).mean(); o.zero_grad(); l.backward(); o.step()
+     return net
+ 
+-def train_students(n_drop, epochs, g, gen, rounds=2, mu_safe=1.0):
+-    S = {}; others = {"own": policy(None), "ckd": policy(None), "ckd_safe": policy(None)}; nlab = 0
++def train_students(n_drop, epochs, g, gen, rounds=2):
++    S = {}; others = {"own": policy(None), "ckd": policy(None), "ckd_tail": policy(None)}; nlab = 0                  # V2-4
+     for rnd in range(rounds):
+-        for k in ("own", "ckd", "ckd_safe"):
+-            X, own, tot = collect(others[k], n_drop, epochs, g, gen); nlab += len(X)
++        for k in ("own", "ckd", "ckd_tail"):
++            X, own, tot, cell = collect(others[k], n_drop, epochs, g, gen); nlab += len(X)
++            tail = cell.mean(-1) + 0.5 * cell.max(-1).values                       # V2-4: sys mean cell backlog + 0.5 * max cell backlog
++            ys = {"own": own, "ckd": tot, "ckd_tail": tail}[k]                     # select BEFORE z() (no stale triple evaluation)
+             def z(y):                                                                             # FIX-1: centered action-difference scaling
+                 yc = y - y.mean(1, keepdim=True)
+                 st = dict(key=k, round=rnd + 1, raw_y_std=float(y.std()), centered_yc_std=float(yc.std()))
+                 Z_STATS.append(st)
+                 print("z-norm %s round %d: raw y.std() %.6f vs centered yc.std() %.6f (ratio %.3f)" % (k, rnd + 1, st["raw_y_std"], st["centered_yc_std"], st["raw_y_std"] / st["centered_yc_std"]), flush=True)
+                 return yc / (yc.std() + 1e-6)
+-            Y = {"own": z(own), "ckd": z(tot), "ckd_safe": z(tot - mu_safe * (own[:, A0:A0 + 1] - own).clamp(min=0))}[k]
++            Y = z(ys)
+             T = fit(mlp(128), X, Y)
+             with torch.no_grad(): YT = T(X)
+             S[k] = fit(mlp(16), X, YT); others[k] = policy(S[k])
+@@ -214,12 +227,26 @@
+ if __name__ == "__main__":
+     g = np.random.default_rng(SEED); gen = torch.Generator(device=dev); gen.manual_seed(SEED)
+     NDROP, EP, NEVAL = int(os.environ.get("NDROP", "32")), int(os.environ.get("EP", "150")), int(os.environ.get("NEVAL", "20"))
++    if os.environ.get("SELFCHECK") == "1":                                                     # task-1 sanity check, 2 drops
++        N = Net([layout(g) for _ in range(2)]); gen2 = torch.Generator(device=dev); gen2.manual_seed(SEED + 1)
++        for _ in range(5): N.epoch(torch.zeros(N.B, NC, device=dev), gen2)
++        F, _ = act_of(N, policy(None)); y = torch.randn(4, NA, device=dev); yc = y - y.mean(1, keepdim=True)
++        chk = dict(feat_dim=int(F.shape[-1]), feat_shape=list(F.shape), feat_nan=int(torch.isnan(F).sum()),
++                   xn_mean_nonzero_frac=float((F[..., 4] > 0).float().mean()), xn_mean_range=[float(F[..., 4].min()), float(F[..., 4].max())],
++                   xn_max_nonzero_frac=float((F[..., 5] > 0).float().mean()), xn_max_range=[float(F[..., 5].min()), float(F[..., 5].max())],
++                   own_backlog_feat_range=[float(F[..., 3].min()), float(F[..., 3].max())],
++                   z_raw_global_std=float(y.std()), z_centered_global_std=float(yc.std()),
++                   act_db=ACT.tolist(), push_idx=PUSH, pull_idx=PULL, a0_idx=A0, H=H, lam=LAM, gpu=torch.cuda.get_device_name(dev))
++        print(json.dumps(chk), flush=True); json.dump(chk, open(OUT, "w")); print("selfcheck %.0fs" % (time.time() - t0)); sys.exit()
+     rules = {"no_mlb": policy(None), "mlb_rule": policy("mlb_rule"), "mlb_rule_backlog": policy("mlb_rule_backlog")}
+     if os.environ.get("GATE") == "1":
+-        ev = evaluate(rules, NEVAL, 100, np.random.default_rng(SEED + 9000), SEED + 9000); res = summarize(ev); res["lam"] = LAM; res["act_db"] = ACT.tolist()
++        ev = evaluate(rules, NEVAL, 100, np.random.default_rng(SEED + 9000), SEED + 9000); res = summarize(ev); res["lam"] = LAM; res["act_db"] = ACT.tolist(); res["H"] = H
++        res["gpu"] = torch.cuda.get_device_name(dev); res["runtime_s"] = time.time() - t0
+         json.dump(res, open(OUT, "w")); print("time %.0fs" % (time.time() - t0)); sys.exit()
+     S, nlab = train_students(NDROP, EP, g, gen)
+-    A1 = bandit(policy(S["ckd"]), NDROP, 2 * EP, g, gen); A8 = bandit(policy(S["ckd"]), NDROP, 2 * H * NA * EP, g, gen)
+-    pols = dict(rules, kd_own=policy(S["own"]), ckd=policy(S["ckd"]), ckd_safe=policy(S["ckd_safe"]), sys_bandit_1x=policy(A1), sys_bandit_eq=policy(A8))
+-    ev = evaluate(pols, NEVAL, 100, np.random.default_rng(SEED + 9000), SEED + 9000); res = summarize(ev); res["lam"] = LAM; res["labelled_states"] = nlab; res["act_db"] = ACT.tolist(); res["z_norm"] = Z_STATS
++    A8 = bandit(policy(S["ckd"]), NDROP, 2 * H * NA * EP, g, gen)
++    pols = dict(rules, kd_own=policy(S["own"]), ckd=policy(S["ckd"]), ckd_tail=policy(S["ckd_tail"]), sys_bandit_eq=policy(A8))   # V2-4 policy set
++    ev = evaluate(pols, NEVAL, 100, np.random.default_rng(SEED + 9000), SEED + 9000); res = summarize(ev)
++    res.update(lam=LAM, seed=SEED, ndrop=NDROP, ep=EP, neval=NEVAL, H=H, labelled_states=nlab, act_db=ACT.tolist(), z_norm=Z_STATS,
++               gpu=torch.cuda.get_device_name(dev), runtime_s=time.time() - t0)
+     print("time %.0fs" % (time.time() - t0)); json.dump(res, open(OUT, "w"))

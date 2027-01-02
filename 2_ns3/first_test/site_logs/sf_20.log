@@ -1,0 +1,7 @@
+site [  68.3 -141.9   25. ] reached 0.51 try 11
+tried 200 usable 51 mean SNR [-3.0, -0.0, 1.0, 2.0, 2.0, 2.0, 3.0, 3.0, 4.0, 5.0, 5.0, 5.0, 6.0, 9.0, 9.0, 11.0, 12.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 17.0, 17.0, 21.0, 21.0, 22.0, 24.0, 32.0, 32.0, 32.0] 106
+Traceback (most recent call last):
+  File "WORK/results/lena/final/rt.py", line 43, in <module>
+    j=np.argsort(-abs(a[i]))[:KEEP]; j=j[abs(a[i,j])>0]; assert len(j),(k,i)
+                                                                ~~~^^^
+AssertionError: (33, 24)

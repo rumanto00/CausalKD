@@ -1,0 +1,66 @@
+== load 2.5 rule score 0.8844
+  g3_s17_int kd_int         vs rule -0.0093, rings better 23 of 60, nodes worse >0.002 149 of 480, worst -1.548
+  g3_s17_q_rule kd_q_rule@100  vs rule -0.0042, rings better  0 of 60, nodes worse >0.002 321 of 480, worst -0.033
+  g3_s17_wm_obs kd_wm_obs@1    vs rule -0.1769, rings better  3 of 60, nodes worse >0.002 262 of 480, worst -9.875
+  g3_s17_wm_rule kd_wm_rule@1   vs rule -0.1394, rings better  0 of 60, nodes worse >0.002 251 of 480, worst -10.945
+  g3_s18_int kd_int         vs rule +0.0023, rings better 31 of 60, nodes worse >0.002 153 of 480, worst -0.950
+  g3_s18_q_rule kd_q_rule@100  vs rule -0.0033, rings better  0 of 60, nodes worse >0.002 304 of 480, worst -0.015
+  g3_s18_wm_obs kd_wm_obs@1    vs rule -0.8068, rings better  2 of 60, nodes worse >0.002 289 of 480, worst -30.398
+  g3_s18_wm_rule kd_wm_rule@1   vs rule -17.6613, rings better  0 of 60, nodes worse >0.002 269 of 480, worst -1273.773
+  g3_s19_int kd_int         vs rule +0.0015, rings better 31 of 60, nodes worse >0.002 151 of 480, worst -0.984
+  g3_s19_q_rule kd_q_rule@100  vs rule -0.0042, rings better  0 of 60, nodes worse >0.002 329 of 480, worst -0.024
+  g3_s19_wm_obs kd_wm_obs@1    vs rule -2.2096, rings better  0 of 60, nodes worse >0.002 293 of 480, worst -222.793
+  g3_s19_wm_rule kd_wm_rule@1   vs rule -2.4540, rings better  0 of 60, nodes worse >0.002 276 of 480, worst -257.499
+   kd_int - rule                      -0.0018 [-0.0062, +0.0024] seeds [-0.0093, 0.0023, 0.0015]
+   kd_q_rule@100 - rule               -0.0039 [-0.0042, -0.0036] seeds [-0.0042, -0.0033, -0.0042]
+   kd_wm_obs@1 - rule                 -1.0644 [-1.6298, -0.5761] seeds [-0.1769, -0.8068, -2.2096]
+   kd_wm_rule@1 - rule                -6.7516 [-11.1222, -2.9999] seeds [-0.1394, -17.6613, -2.454]
+   kd_wm_rule@1 - kd_int              -6.7498 [-11.1182, -2.9983] seeds [-0.1301, -17.6637, -2.4555]
+   kd_wm_rule@1 - kd_q_rule@100       -6.7477 [-11.1184, -2.9959] seeds [-0.1353, -17.6581, -2.4498]
+   kd_wm_obs@1 - kd_wm_rule@1         +5.6872 [+2.3731, +9.5778] seeds [-0.0374, 16.8545, 0.2444]
+   kd_int - kd_wm_rule@1              +6.7498 [+2.9983, +11.1182] seeds [0.1301, 17.6637, 2.4555]
+   kd_int - kd_q_rule@100             +0.0020 [-0.0023, +0.0064] seeds [-0.0052, 0.0056, 0.0057]
+== load 3.0 rule score 0.5757
+  g3_s17_int kd_int         vs rule +0.0041, rings better 41 of 60, nodes worse >0.002 126 of 480, worst -8.362
+  g3_s17_q_rule kd_q_rule@100  vs rule -0.0064, rings better  0 of 60, nodes worse >0.002 387 of 480, worst -0.145
+  g3_s17_wm_obs kd_wm_obs@1    vs rule -0.5640, rings better  8 of 60, nodes worse >0.002 234 of 480, worst -30.959
+  g3_s17_wm_rule kd_wm_rule@1   vs rule -0.9838, rings better  0 of 60, nodes worse >0.002 224 of 480, worst -182.065
+  g3_s18_int kd_int         vs rule +0.0350, rings better 47 of 60, nodes worse >0.002 122 of 480, worst -4.352
+  g3_s18_q_rule kd_q_rule@100  vs rule -0.0044, rings better  2 of 60, nodes worse >0.002 363 of 480, worst -0.066
+  g3_s18_wm_obs kd_wm_obs@1    vs rule -2.9689, rings better  2 of 60, nodes worse >0.002 255 of 480, worst -363.393
+  g3_s18_wm_rule kd_wm_rule@1   vs rule -61.5638, rings better  0 of 60, nodes worse >0.002 238 of 480, worst -4025.864
+  g3_s19_int kd_int         vs rule +0.0312, rings better 47 of 60, nodes worse >0.002 119 of 480, worst -5.200
+  g3_s19_q_rule kd_q_rule@100  vs rule -0.0063, rings better  0 of 60, nodes worse >0.002 386 of 480, worst -0.091
+  g3_s19_wm_obs kd_wm_obs@1    vs rule -9.3344, rings better  0 of 60, nodes worse >0.002 285 of 480, worst -1428.557
+  g3_s19_wm_rule kd_wm_rule@1   vs rule -10.3261, rings better  0 of 60, nodes worse >0.002 250 of 480, worst -873.062
+   kd_int - rule                      +0.0235 [-0.0017, +0.0451] seeds [0.0041, 0.035, 0.0312]
+   kd_q_rule@100 - rule               -0.0057 [-0.0067, -0.0049] seeds [-0.0064, -0.0044, -0.0063]
+   kd_wm_obs@1 - rule                 -4.2891 [-8.0248, -1.7102] seeds [-0.564, -2.9689, -9.3344]
+   kd_wm_rule@1 - rule                -24.2912 [-39.8302, -11.1170] seeds [-0.9838, -61.5638, -10.3261]
+   kd_wm_rule@1 - kd_int              -24.3147 [-39.8687, -11.1481] seeds [-0.9879, -61.5988, -10.3573]
+   kd_wm_rule@1 - kd_q_rule@100       -24.2855 [-39.8242, -11.1118] seeds [-0.9774, -61.5594, -10.3197]
+   kd_wm_obs@1 - kd_wm_rule@1         +20.0021 [+8.9114, +33.1133] seeds [0.4197, 58.5948, 0.9917]
+   kd_int - kd_wm_rule@1              +24.3147 [+11.1481, +39.8687] seeds [0.9879, 61.5988, 10.3573]
+   kd_int - kd_q_rule@100             +0.0292 [+0.0039, +0.0513] seeds [0.0105, 0.0395, 0.0376]
+== load 3.5 rule score -0.6136
+  g3_s17_int kd_int         vs rule +0.0215, rings better 50 of 60, nodes worse >0.002 129 of 480, worst -55.388
+  g3_s17_q_rule kd_q_rule@100  vs rule -0.0162, rings better  1 of 60, nodes worse >0.002 412 of 480, worst -0.694
+  g3_s17_wm_obs kd_wm_obs@1    vs rule -3.1532, rings better 10 of 60, nodes worse >0.002 231 of 480, worst -291.359
+  g3_s17_wm_rule kd_wm_rule@1   vs rule -7.1887, rings better  0 of 60, nodes worse >0.002 221 of 480, worst -1490.285
+  g3_s18_int kd_int         vs rule +0.1462, rings better 55 of 60, nodes worse >0.002 120 of 480, worst -25.430
+  g3_s18_q_rule kd_q_rule@100  vs rule -0.0071, rings better  8 of 60, nodes worse >0.002 383 of 480, worst -0.413
+  g3_s18_wm_obs kd_wm_obs@1    vs rule -10.1919, rings better  2 of 60, nodes worse >0.002 249 of 480, worst -1428.619
+  g3_s18_wm_rule kd_wm_rule@1   vs rule -103.8033, rings better  0 of 60, nodes worse >0.002 222 of 480, worst -5964.077
+  g3_s19_int kd_int         vs rule +0.1300, rings better 54 of 60, nodes worse >0.002 121 of 480, worst -29.924
+  g3_s19_q_rule kd_q_rule@100  vs rule -0.0095, rings better  1 of 60, nodes worse >0.002 411 of 480, worst -0.356
+  g3_s19_wm_obs kd_wm_obs@1    vs rule -25.2331, rings better  0 of 60, nodes worse >0.002 289 of 480, worst -2300.710
+  g3_s19_wm_rule kd_wm_rule@1   vs rule -38.8950, rings better  0 of 60, nodes worse >0.002 238 of 480, worst -3907.287
+   kd_int - rule                      +0.0992 [-0.0627, +0.2328] seeds [0.0215, 0.1462, 0.13]
+   kd_q_rule@100 - rule               -0.0110 [-0.0187, -0.0061] seeds [-0.0162, -0.0071, -0.0095]
+   kd_wm_obs@1 - rule                 -12.8594 [-23.3028, -4.9536] seeds [-3.1532, -10.1919, -25.2331]
+   kd_wm_rule@1 - rule                -49.9623 [-83.3591, -22.6845] seeds [-7.1887, -103.8033, -38.895]
+   kd_wm_rule@1 - kd_int              -50.0616 [-83.3695, -22.7676] seeds [-7.2102, -103.9496, -39.0249]
+   kd_wm_rule@1 - kd_q_rule@100       -49.9514 [-83.3468, -22.6779] seeds [-7.1725, -103.7963, -38.8854]
+   kd_wm_obs@1 - kd_wm_rule@1         +37.1029 [+17.0536, +61.5475] seeds [4.0355, 93.6114, 13.6618]
+   kd_int - kd_wm_rule@1              +50.0616 [+22.7676, +83.3695] seeds [7.2102, 103.9496, 39.0249]
+   kd_int - kd_q_rule@100             +0.1102 [-0.0532, +0.2499] seeds [0.0377, 0.1533, 0.1395]

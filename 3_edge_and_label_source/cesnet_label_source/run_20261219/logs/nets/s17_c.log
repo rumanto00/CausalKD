@@ -1,0 +1,4 @@
+rule logged cost 0.035 share of steps with movement 0.167
+   learned system, error on logged transitions: queue 0.0002 load 0.0002 cost 0.0003
+wm_rule:1      own validation 0.0170 | true cost on held-out donor rings: teacher 0.0150 student 0.0152 | 7678s
+wm_rule        own validation 0.0150 | true cost on held-out donor rings: teacher 0.0151 student 0.0158 | 8212s

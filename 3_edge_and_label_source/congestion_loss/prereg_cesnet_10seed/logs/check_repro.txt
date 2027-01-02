@@ -1,0 +1,17 @@
+baseline_kd 2.5 max node difference 0.0
+baseline_kd 3.0 max node difference 0.0
+baseline_kd 3.5 max node difference 0.0
+cong_full 2.5 max node difference 0.0
+cong_full 3.0 max node difference 0.0
+cong_full 3.5 max node difference 0.0
+teacher_total_locked 2.5 max node difference 0.0
+teacher_total_locked 3.0 max node difference 0.0
+teacher_total_locked 3.5 max node difference 0.0
+kd_total_locked 2.5 max node difference 0.0
+kd_total_locked 3.0 max node difference 0.0
+kd_total_locked 3.5 max node difference 0.0
+kd_own_locked 2.5 max node difference 0.0
+kd_own_locked 3.0 max node difference 0.0
+kd_own_locked 3.5 max node difference 0.0
+control difference 1.617807388305664
+REPRODUCED

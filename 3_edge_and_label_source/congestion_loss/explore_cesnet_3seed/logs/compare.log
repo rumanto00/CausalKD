@@ -1,0 +1,31 @@
+repro s14 rows 30 max|node diff| 0.000e+00
+repro s15 rows 30 max|node diff| 0.000e+00
+s16 log lines old/new 30 30 identical True
+14 anchor max 0.0 equiv 0.0
+15 anchor max 0.0 equiv 0.0
+16 anchor max 0.0 equiv 0.0
+2.5 teacher_total_locked  mean +0.0002 ['-0.0004', '+0.0003', '+0.0006'] harm 4.0 [4, 4, 4] worst -0.369 bl 0.62 p95 0.17
+2.5 kd_total_locked       mean -0.0041 ['-0.0007', '-0.0025', '-0.0090'] harm 6.7 [4, 10, 6] worst -1.297 bl 0.83 p95 0.18
+2.5 kd_own_locked         mean +0.0013 ['+0.0012', '+0.0015', '+0.0012'] harm 3.3 [4, 0, 6] worst -0.004 bl 0.47 p95 0.20
+2.5 baseline_kd           mean -0.0011 ['-0.0002', '-0.0035', '+0.0002'] harm 8.7 [9, 13, 4] worst -0.654 bl 0.69 p95 0.17
+2.5 cong_flow_only        mean -0.0004 ['-0.0011', '-0.0002', '+0.0001'] harm 4.7 [5, 5, 4] worst -0.453 bl 0.65 p95 0.17
+2.5 cong_queue_only       mean +0.0025 ['+0.0025', '+0.0024', '+0.0025'] harm 0.0 [0, 0, 0] worst -0.001 bl 0.45 p95 0.19
+2.5 cong_full             mean +0.0014 ['+0.0013', '+0.0014', '+0.0016'] harm 4.0 [4, 4, 4] worst -0.154 bl 0.53 p95 0.19
+3.0 teacher_total_locked  mean +0.0066 ['+0.0050', '+0.0070', '+0.0077'] harm 7.0 [9, 6, 6] worst -0.518 bl 2.50 p95 2.03
+3.0 kd_total_locked       mean -0.0253 ['+0.0004', '-0.0278', '-0.0485'] harm 14.3 [10, 17, 16] worst -7.570 bl 3.78 p95 3.73
+3.0 kd_own_locked         mean +0.0043 ['+0.0036', '+0.0049', '+0.0045'] harm 21.3 [29, 14, 21] worst -0.028 bl 2.14 p95 2.68
+3.0 baseline_kd           mean -0.0083 ['+0.0057', '-0.0374', '+0.0068'] harm 14.7 [15, 22, 7] worst -3.570 bl 3.09 p95 3.35
+3.0 cong_flow_only        mean +0.0037 ['-0.0002', '+0.0051', '+0.0063'] harm 9.3 [10, 11, 7] worst -0.949 bl 2.62 p95 2.13
+3.0 cong_queue_only       mean +0.0064 ['+0.0062', '+0.0064', '+0.0067'] harm 16.3 [20, 14, 15] worst -0.015 bl 2.11 p95 2.58
+3.0 cong_full             mean +0.0075 ['+0.0076', '+0.0074', '+0.0077'] harm 5.3 [6, 6, 4] worst -0.234 bl 2.33 p95 2.25
+3.5 teacher_total_locked  mean +0.0161 ['+0.0083', '+0.0186', '+0.0214'] harm 31.3 [33, 32, 29] worst -2.673 bl 7.02 p95 18.12
+3.5 kd_total_locked       mean -0.1298 ['-0.0243', '-0.1511', '-0.2140'] harm 49.0 [40, 45, 62] worst -32.220 bl 12.63 p95 54.40
+3.5 kd_own_locked         mean +0.0094 ['+0.0079', '+0.0106', '+0.0095'] harm 52.0 [76, 33, 47] worst -0.126 bl 5.80 p95 23.36
+3.5 baseline_kd           mean -0.0462 ['+0.0126', '-0.1679', '+0.0166'] harm 38.0 [35, 48, 31] worst -14.492 bl 9.39 p95 33.59
+3.5 cong_flow_only        mean +0.0009 ['-0.0209', '+0.0098', '+0.0138'] harm 35.7 [39, 34, 34] worst -5.277 bl 7.65 p95 20.73
+3.5 cong_queue_only       mean +0.0145 ['+0.0137', '+0.0146', '+0.0151'] harm 38.7 [39, 40, 37] worst -0.115 bl 5.71 p95 22.51
+3.5 cong_full             mean +0.0207 ['+0.0206', '+0.0206', '+0.0207'] harm 15.0 [15, 17, 13] worst -1.475 bl 6.46 p95 19.07
+{'teacher_total_locked': {'mean_vs_rule': 0.0161, 'ci95': [0.0115, 0.0221]}, 'kd_total_locked': {'mean_vs_rule': -0.1298, 'ci95': [-0.2933, -0.0048]}, 'baseline_kd': {'mean_vs_rule': -0.0462, 'ci95': [-0.1167, 0.0048]}, 'cong_flow_only': {'mean_vs_rule': 0.0009, 'ci95': [-0.0131, 0.0116]}, 'cong_queue_only': {'mean_vs_rule': 0.0145, 'ci95': [0.0112, 0.0183]}, 'cong_full': {'mean_vs_rule': 0.0207, 'ci95': [0.0138, 0.0291]}}
+2.5 full-own +0.0002 [-0.0004, +0.0006] | full-control +0.0026 [+0.0004, +0.0055] | full-teacher +0.0013 [+0.0002, +0.0027]
+3.0 full-own +0.0032 [+0.0019, +0.0048] | full-control +0.0158 [+0.0024, +0.0350] | full-teacher +0.0010 [+0.0002, +0.0020]
+3.5 full-own +0.0113 [+0.0057, +0.0183] | full-control +0.0669 [+0.0101, +0.1442] | full-teacher +0.0045 [+0.0009, +0.0094]

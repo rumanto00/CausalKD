@@ -1,0 +1,12 @@
+60 data 840000 19
+60 trained 343
+60 U4 {'olla': 0.0, 'tuned': 0.09, 'teacher': 0.85, 'bler10': 0.02, 'bler15': 0.03, 'own': 1.12, 'last': 0.38, 'ckd': 0.73, 'ckd12': 0.58} 358
+60 U8 {'olla': 0.0, 'tuned': 0.05, 'teacher': 1.21, 'bler10': 0.38, 'bler15': 0.37, 'own': 1.02, 'last': 0.63, 'ckd': 1.12, 'ckd12': 1.01, 'price0.6': 0.62, 'price0.8': 1.02, 'price0.9': 1.1, 'price1.1': 1.09, 'price1.4': 0.71, 'price1.6': 0.26} 386
+60 U16 {'olla': 0.0, 'tuned': 0.08, 'teacher': 1.67, 'bler10': 0.75, 'bler15': 0.82, 'own': 1.22, 'last': 0.69, 'ckd': 1.63, 'ckd12': 1.53} 410
+60 U32 {'olla': 0.0, 'tuned': 0.19, 'teacher': 2.42, 'bler10': 1.41, 'bler15': 1.61, 'own': 1.85, 'last': 0.74, 'ckd': 2.39, 'ckd12': 2.29, 'price0.6': 1.91, 'price0.8': 2.28, 'price0.9': 2.36, 'price1.1': 2.38, 'price1.4': 2.03, 'price1.6': 1.59} 467
+60 A1.0 {'olla': 0.0, 'tuned': 0.11, 'teacher': 2.35, 'bler10': 0.75, 'bler15': 0.76, 'own': 1.92, 'last': 1.22, 'ckd': 2.2, 'ckd12': 1.93} 488
+60 U32A1 {'olla': 0.0, 'tuned': 0.37, 'teacher': 4.81, 'bler10': 2.79, 'bler15': 3.16, 'own': 3.56, 'last': 1.37, 'ckd': 4.74, 'ckd12': 4.55} 523
+60 P0.5 {'olla': 0.0, 'tuned': 0.81, 'teacher': 2.93, 'bler10': 1.18, 'bler15': 1.82, 'own': 2.97, 'last': 0.8, 'ckd': 2.91, 'ckd12': 2.77} 536
+60 P0.7 {'olla': 0.0, 'tuned': 0.36, 'teacher': 1.96, 'bler10': 0.58, 'bler15': 1.03, 'own': 1.93, 'last': 0.58, 'ckd': 1.98, 'ckd12': 1.81} 549
+60 P0.97 {'olla': 0.0, 'tuned': 0.0, 'teacher': 0.83, 'bler10': 0.3, 'bler15': 0.17, 'own': 0.6, 'last': 0.13, 'ckd': 0.76, 'ckd12': 0.5} 563
+done

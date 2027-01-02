@@ -1,0 +1,12 @@
+{
+  "execution_status": "COMPLETED",
+  "scientific_status": "NOT_EVALUATED",
+  "evidence_ids": [
+    "7ea8e04ba47783b0eb289046a58ac1d7",
+    "a8b46bb39c3af08a719a78790b3ddc89",
+    "274e47c510c23207343f7e76ca7878b3",
+    "b1054fecb2005f76ab377c84161bbce9"
+  ],
+  "exit_code": 0
+}
+🧪 View experiment at: http://127.0.0.1:8766/#/experiments/5

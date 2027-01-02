@@ -1,0 +1,7 @@
+eps02 {'partial_corr_mcs_hidden': 0.1414774645909341, 'share_explored': 0.019159333333333334, 'max_weight': 1250.0, 'ess_fraction': 0.020792098362266385} {'teacher_mae_vs_paired': 0.3143314719200134, 'argmax_agree_vs_paired': 0.49000000953674316} {'teacher_mae_vs_paired': 0.29490894079208374, 'argmax_agree_vs_paired': 0.24500000476837158}
+eps20 {'partial_corr_mcs_hidden': 0.07721451688050134, 'share_explored': 0.19162066666666666, 'max_weight': 125.0, 'ess_fraction': 0.20787651734818557} {'teacher_mae_vs_paired': 0.16798526048660278, 'argmax_agree_vs_paired': 0.6349999904632568} {'teacher_mae_vs_paired': 0.2221439629793167, 'argmax_agree_vs_paired': 0.5625}
+ckd        cell +0.0622 | student +0.0235 | others -0.0080 harmed 42/160
+eps02_log  cell -0.1211 | student +0.0273 | others -0.0576 harmed 147/160
+eps02_ipw  cell -0.0171 | student -0.0043 | others +0.0000 harmed 8/160
+eps20_log  cell +0.0397 | student +0.0219 | others -0.0120 harmed 53/160
+eps20_ipw  cell +0.0235 | student -0.0004 | others +0.0063 harmed 3/160

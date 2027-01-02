@@ -1,0 +1,24 @@
+cell_teacher     1 med      793 p99      887 per-decision   793.0 reps [819, 793, 793, 819, 789]
+cell_teacher     8 med     6278 p99     7230 per-decision   784.8 reps [6318, 6123, 6278, 6320, 6110]
+cell_teacher    64 med    49688 p99    60702 per-decision   776.4 reps [49582, 49688, 49400, 51127, 50987]
+cell_teacher   512 med   407551 p99   517989 per-decision   796.0 reps [403524, 403716, 413797, 407551, 413540]
+cell_student     1 med       92 p99      104 per-decision    92.0 reps [94, 92, 92, 91, 92]
+cell_student     8 med      553 p99      581 per-decision    69.1 reps [553, 538, 560, 538, 563]
+cell_student    64 med     3618 p99     4141 per-decision    56.5 reps [3591, 3618, 3739, 3609, 3718]
+cell_student   512 med    29314 p99    36841 per-decision    57.3 reps [29290, 29510, 29621, 29293, 29314]
+edge_teacher     1 med      817 p99      860 per-decision   817.0 reps [813, 817, 836, 806, 832]
+edge_teacher     8 med     6151 p99     7173 per-decision   768.9 reps [6180, 5988, 6029, 6151, 6160]
+edge_teacher    64 med    49036 p99    59308 per-decision   766.2 reps [49036, 48929, 49158, 47405, 49145]
+edge_teacher   512 med   388710 p99   478826 per-decision   759.2 reps [385115, 388405, 388710, 394010, 392262]
+edge_student     1 med      127 p99      138 per-decision   127.0 reps [127, 127, 127, 127, 126]
+edge_student     8 med      582 p99      604 per-decision    72.8 reps [585, 564, 588, 582, 565]
+edge_student    64 med     4345 p99     4959 per-decision    67.9 reps [4345, 4230, 4393, 4403, 4284]
+edge_student   512 med    34214 p99    43385 per-decision    66.8 reps [34214, 34115, 35285, 35423, 34021]
+cell 1 ratio 8.6
+cell 8 ratio 11.4
+cell 64 ratio 13.7
+cell 512 ratio 13.9
+edge 1 ratio 6.4
+edge 8 ratio 10.6
+edge 64 ratio 11.3
+edge 512 ratio 11.4

@@ -1,0 +1,54 @@
+munich U8   25% ckd-140  n3 cell +1.00 (sd 0.41) p5 +1.3 gm +1.31 | on arm +3.2 err 1.4% | OLLA users +0.0, p5 +0.0, worse>1%: 0, worse>10%: 0  seeds +1.3 +0.5 +1.2
+munich U8   50% ckd-140  n3 cell +2.04 (sd 1.13) p5 +2.7 gm +2.65 | on arm +3.8 err 3.1% | OLLA users -0.1, p5 -0.2, worse>1%: 0, worse>10%: 0  seeds +2.0 +0.9 +3.2
+munich U8  100% ckd-140  n3 cell +5.84 (sd 1.43) p5 +10.8 gm +7.11 | on arm +5.8 err 3.1%  seeds +4.2 +6.3 +7.0
+munich U16  25% ckd-140  n3 cell +1.06 (sd 0.56) p5 -0.2 gm +0.94 | on arm +2.4 err 2.0% | OLLA users +0.6, p5 -0.3, worse>1%: 3, worse>10%: 0  seeds +1.7 +0.7 +0.8
+munich U16  50% ckd-140  n3 cell +2.37 (sd 0.34) p5 +0.0 gm +2.28 | on arm +3.8 err 2.6% | OLLA users +0.9, p5 -0.0, worse>1%: 0, worse>10%: 0  seeds +2.7 +2.1 +2.3
+munich U16 100% ckd-140  n3 cell +5.23 (sd 0.83) p5 +4.1 gm +5.01 | on arm +5.2 err 2.7%  seeds +4.5 +6.1 +5.0
+munich U32  25% ckd-140  n3 cell +0.99 (sd 0.80) p5 +2.0 gm +0.93 | on arm +0.4 err 2.9% | OLLA users +1.2, p5 +3.0, worse>1%: 1, worse>10%: 0  seeds +1.9 +0.5 +0.6
+munich U32  50% bler-10  n6 cell +1.83 (sd 0.38) p5 +2.6 gm +1.84 | on arm +2.1 err 4.8% | OLLA users +1.6, p5 +1.9, worse>1%: 1, worse>10%: 0  seeds +2.3 +1.4 +1.8 +1.3 +2.0 +2.0
+munich U32  50% bler-15  n6 cell +1.50 (sd 0.73) p5 +3.3 gm +1.72 | on arm +2.2 err 6.6% | OLLA users +0.8, p5 +0.4, worse>1%: 2, worse>10%: 0  seeds +2.5 +0.6 +1.3 +1.0 +1.3 +2.3
+munich U32  50% bler-20  n6 cell +0.56 (sd 0.42) p5 +4.6 gm +1.00 | on arm +1.5 err 8.7% | OLLA users -0.4, p5 -0.2, worse>1%: 20, worse>10%: 0  seeds +1.0 -0.1 +0.4 +0.4 +1.0 +0.5
+munich U32  50% ckd-100  n3 cell +2.37 (sd 0.38) p5 +1.4 gm +2.17 | on arm +2.3 err 3.1% | OLLA users +2.4, p5 +4.0, worse>1%: 0, worse>10%: 0  seeds +2.8 +2.1 +2.2
+munich U32  50% ckd-140  n6 cell +2.09 (sd 0.60) p5 -1.4 gm +1.55 | on arm +1.9 err 3.3% | OLLA users +2.3, p5 +2.4, worse>1%: 0, worse>10%: 0  seeds +2.8 +2.0 +2.2 +1.9 +2.6 +1.1
+munich U32  50% ckd-180  n6 cell +2.01 (sd 0.39) p5 -2.3 gm +1.29 | on arm +1.5 err 2.9% | OLLA users +2.5, p5 +2.5, worse>1%: 0, worse>10%: 0  seeds +2.6 +2.0 +2.1 +1.8 +2.1 +1.5
+munich U32  50% ckd-220  n6 cell +2.02 (sd 0.32) p5 -3.1 gm +1.15 | on arm +1.3 err 2.6% | OLLA users +2.7, p5 +3.1, worse>1%: 0, worse>10%: 0  seeds +2.6 +1.9 +2.0 +1.7 +2.1 +1.8
+munich U32  50% ckd-260  n6 cell +2.11 (sd 0.50) p5 -4.0 gm +1.13 | on arm +1.2 err 2.3% | OLLA users +3.0, p5 +3.6, worse>1%: 0, worse>10%: 0  seeds +2.9 +1.9 +1.7 +1.5 +2.3 +2.2
+munich U32  50% log-140  n3 cell -0.20 (sd 4.04) p5 -4.0 gm -2.52 | on arm -0.3 err 5.7% | OLLA users -0.1, p5 -0.2, worse>1%: 33, worse>10%: 0  seeds +2.5 +1.7 -4.8
+munich U32  50% logm-140 n6 cell +1.39 (sd 0.98) p5 +1.0 gm +1.19 | on arm +1.6 err 5.2% | OLLA users +1.2, p5 +1.3, worse>1%: 7, worse>10%: 0  seeds +2.5 +1.5 +1.7 +1.5 +1.7 -0.5
+munich U32  50% nd-140   n6 cell +1.86 (sd 0.61) p5 -1.5 gm +1.23 | on arm +1.8 err 3.8% | OLLA users +1.9, p5 +1.6, worse>1%: 3, worse>10%: 0  seeds +2.7 +2.0 +2.1 +1.9 +1.5 +0.9
+munich U32  50% olla03   n3 cell -1.37 (sd 0.16) p5 -4.0 gm -2.74 | on arm -5.2 err 2.9% | OLLA users +2.4, p5 +3.4, worse>1%: 2, worse>10%: 0  seeds -1.5 -1.3 -1.3
+munich U32  50% olla05   n3 cell +0.18 (sd 0.22) p5 -1.6 gm -0.44 | on arm -1.4 err 4.3% | OLLA users +1.8, p5 +3.5, worse>1%: 0, worse>10%: 0  seeds +0.4 +0.1 +0.0
+munich U32  50% olla07   n6 cell +0.07 (sd 0.65) p5 -1.4 gm -0.22 | on arm -0.7 err 6.4% | OLLA users +0.8, p5 +1.2, worse>1%: 1, worse>10%: 0  seeds +0.8 +0.3 +0.2 +0.3 -0.1 -1.1
+munich U32  50% olla15   n3 cell -1.25 (sd 0.04) p5 -0.9 gm -0.98 | on arm -0.6 err 11.4% | OLLA users -1.9, p5 -2.4, worse>1%: 69, worse>10%: 0  seeds -1.2 -1.2 -1.3
+munich U32  50% olla20   n3 cell -2.38 (sd 0.28) p5 -2.9 gm -2.00 | on arm -1.4 err 14.8% | OLLA users -3.3, p5 -5.0, worse>1%: 77, worse>10%: 0  seeds -2.7 -2.2 -2.3
+munich U32  50% own-0    n6 cell -0.54 (sd 1.94) p5 +14.9 gm +1.20 | on arm +0.1 err 8.9% | OLLA users -1.2, p5 -2.3, worse>1%: 46, worse>10%: 0  seeds +2.2 +0.1 -2.8 +0.6 -0.7 -2.7
+munich U32 100% ckd-100  n3 cell +4.93 (sd 0.81) p5 +0.6 gm +4.09 | on arm +4.9 err 3.1%  seeds +5.8 +4.2 +4.8
+munich U32 100% ckd-140  n3 cell +5.21 (sd 1.04) p5 -2.5 gm +3.83 | on arm +5.2 err 2.3%  seeds +6.3 +4.3 +5.0
+munich U32 100% olla07   n3 cell +0.72 (sd 0.34) p5 -4.0 gm -0.13 | on arm +0.7 err 5.7%  seeds +1.1 +0.4 +0.7
+umi    U8   25% ckd-140  n3 cell +8.16 (sd 6.27) p5 +5.6 gm +5.82 | on arm +25.9 err 41.1% | OLLA users -0.4, p5 +1.1, worse>1%: 28, worse>10%: 0  seeds +0.9 +12.0 +11.6
+umi    U8   50% ckd-140  n3 cell +15.88 (sd 12.47) p5 +5.1 gm +10.82 | on arm +24.4 err 32.7% | OLLA users -0.8, p5 +1.1, worse>1%: 25, worse>10%: 8  seeds +1.8 +25.4 +20.5
+umi    U8  100% ckd-140  n3 cell +22.84 (sd 13.79) p5 +25.2 gm +25.26 | on arm +22.8 err 21.1%  seeds +7.7 +34.8 +26.0
+umi    U16  25% ckd-140  n3 cell +7.72 (sd 5.02) p5 -2.7 gm +4.44 | on arm +28.0 err 29.0% | OLLA users -0.7, p5 -3.2, worse>1%: 42, worse>10%: 8  seeds +2.0 +9.5 +11.6
+umi    U16  50% ckd-140  n3 cell +12.87 (sd 8.74) p5 -3.9 gm +8.90 | on arm +22.8 err 23.9% | OLLA users -1.1, p5 -4.1, worse>1%: 50, worse>10%: 8  seeds +3.1 +15.7 +19.9
+umi    U16 100% ckd-140  n3 cell +17.92 (sd 7.32) p5 -0.5 gm +16.95 | on arm +17.9 err 17.2%  seeds +9.6 +21.0 +23.2
+umi    U32  25% ckd-140  n3 cell +7.26 (sd 4.93) p5 -1.8 gm +2.68 | on arm +37.0 err 28.5% | OLLA users -3.6, p5 -5.6, worse>1%: 64, worse>10%: 11  seeds +2.5 +7.0 +12.3
+umi    U32  50% bler-10  n6 cell +4.94 (sd 1.84) p5 +1.6 gm +4.23 | on arm +6.8 err 5.5% | OLLA users +2.6, p5 +1.7, worse>1%: 7, worse>10%: 0  seeds +3.4 +3.6 +8.2 +5.9 +3.9 +4.6
+umi    U32  50% bler-15  n6 cell +6.70 (sd 2.39) p5 +5.1 gm +6.84 | on arm +11.8 err 8.8% | OLLA users +0.8, p5 -0.4, worse>1%: 25, worse>10%: 0  seeds +4.4 +5.6 +11.0 +7.5 +5.1 +6.5
+umi    U32  50% bler-20  n6 cell +7.57 (sd 2.67) p5 +8.8 gm +8.45 | on arm +14.5 err 12.2% | OLLA users -0.4, p5 -2.4, worse>1%: 45, worse>10%: 0  seeds +4.7 +7.2 +12.5 +8.2 +6.0 +6.9
+umi    U32  50% ckd-100  n3 cell +15.09 (sd 8.82) p5 -8.6 gm +5.84 | on arm +39.4 err 43.2% | OLLA users -13.4, p5 -16.8, worse>1%: 98, worse>10%: 81  seeds +6.7 +14.3 +24.3
+umi    U32  50% ckd-140  n6 cell +13.30 (sd 5.50) p5 -6.6 gm +6.22 | on arm +29.5 err 24.2% | OLLA users -5.3, p5 -7.9, worse>1%: 84, worse>10%: 28  seeds +5.4 +13.2 +21.9 +16.0 +10.6 +12.7
+umi    U32  50% ckd-180  n6 cell +8.99 (sd 3.82) p5 -2.9 gm +5.88 | on arm +16.2 err 10.9% | OLLA users +0.4, p5 +0.0, worse>1%: 32, worse>10%: 0  seeds +4.5 +8.8 +14.9 +11.7 +6.0 +8.0
+umi    U32  50% ckd-220  n6 cell +7.25 (sd 2.90) p5 -4.2 gm +4.69 | on arm +11.3 err 7.1% | OLLA users +2.4, p5 +1.3, worse>1%: 10, worse>10%: 0  seeds +4.3 +6.4 +12.2 +8.8 +4.8 +7.0
+umi    U32  50% ckd-260  n6 cell +6.05 (sd 2.72) p5 -5.4 gm +3.43 | on arm +8.6 err 5.6% | OLLA users +2.8, p5 +2.6, worse>1%: 10, worse>10%: 0  seeds +3.5 +4.9 +10.8 +7.3 +4.0 +5.8
+umi    U32  50% log-140  n3 cell -65.39 (sd 3.49) p5 -100.0 gm -87.06 | on arm -77.0 err 96.4% | OLLA users -52.2, p5 -52.7, worse>1%: 100, worse>10%: 100  seeds -61.5 -68.1 -66.6
+umi    U32  50% logm-140 n6 cell +8.60 (sd 2.76) p5 +0.6 gm +7.37 | on arm +18.0 err 16.2% | OLLA users -2.2, p5 -4.0, worse>1%: 67, worse>10%: 0  seeds +5.1 +8.7 +13.1 +9.8 +6.6 +8.3
+umi    U32  50% nd-140   n6 cell +13.60 (sd 5.59) p5 -7.9 gm +6.28 | on arm +30.5 err 25.6% | OLLA users -5.7, p5 -8.3, worse>1%: 81, worse>10%: 27  seeds +5.2 +14.1 +21.9 +16.5 +10.8 +13.2
+umi    U32  50% olla05   n3 cell -4.44 (sd 1.82) p5 -10.2 gm -6.03 | on arm -10.7 err 5.0% | OLLA users +2.8, p5 +4.4, worse>1%: 2, worse>10%: 0  seeds -2.7 -4.3 -6.3
+umi    U32  50% olla07   n3 cell -1.90 (sd 1.37) p5 -7.4 gm -2.47 | on arm -5.2 err 7.0% | OLLA users +2.0, p5 +4.1, worse>1%: 8, worse>10%: 0  seeds -0.5 -2.0 -3.2
+umi    U32  50% olla15   n6 cell +1.15 (sd 1.09) p5 +3.8 gm +2.06 | on arm +4.4 err 14.9% | OLLA users -2.5, p5 -3.8, worse>1%: 78, worse>10%: 1  seeds +0.3 +0.5 +3.1 +1.0 +0.3 +1.6
+umi    U32  50% olla20   n3 cell +0.75 (sd 2.31) p5 +9.4 gm +2.03 | on arm +5.9 err 19.7% | OLLA users -5.4, p5 -8.0, worse>1%: 96, worse>10%: 12  seeds -1.2 +0.1 +3.3
+umi    U32  50% olla30   n3 cell -1.18 (sd 3.38) p5 +8.5 gm +0.27 | on arm +7.1 err 29.5% | OLLA users -11.0, p5 -14.8, worse>1%: 100, worse>10%: 71  seeds -3.0 -3.2 +2.7
+umi    U32  50% own-0    n6 cell +7.64 (sd 4.98) p5 -1.3 gm +9.59 | on arm +28.9 err 46.9% | OLLA users -16.2, p5 -19.5, worse>1%: 100, worse>10%: 92  seeds -0.3 +6.1 +14.2 +11.6 +7.0 +7.2
+umi    U32 100% ckd-100  n3 cell +25.46 (sd 9.79) p5 -10.9 gm +14.08 | on arm +25.5 err 33.5%  seeds +14.6 +28.2 +33.6
+umi    U32 100% ckd-140  n3 cell +21.81 (sd 8.71) p5 -3.8 gm +12.42 | on arm +21.8 err 17.9%  seeds +12.1 +24.5 +28.9
+umi    U32 100% olla15   n3 cell +1.74 (sd 1.32) p5 +10.3 gm +4.49 | on arm +1.7 err 14.9%  seeds +0.6 +1.4 +3.2

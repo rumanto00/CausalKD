@@ -1,0 +1,39 @@
+{"env": "sf", "seed": 11, "ok": true, "code": 0, "seconds": 169, "tail": "done 168", "end": "2026-12-26 02:07:56"}
+{"env": "fl", "seed": 11, "ok": false, "code": 1, "seconds": 231, "tail": "AssertionError: (29, 1)", "end": "2026-12-26 02:11:47"}
+{"env": "sf", "seed": 12, "ok": true, "code": 0, "seconds": 303, "tail": "done 302", "end": "2026-12-26 02:16:50"}
+{"env": "fl", "seed": 12, "ok": true, "code": 0, "seconds": 306, "tail": "done 305", "end": "2026-12-26 02:21:56"}
+{"env": "sf", "seed": 13, "ok": true, "code": 0, "seconds": 100, "tail": "done 99", "end": "2026-12-26 02:23:36"}
+{"env": "fl", "seed": 13, "ok": true, "code": 0, "seconds": 254, "tail": "done 253", "end": "2026-12-26 02:27:49"}
+{"env": "sf", "seed": 14, "ok": true, "code": 0, "seconds": 205, "tail": "done 204", "end": "2026-12-26 02:31:15"}
+{"env": "fl", "seed": 14, "ok": true, "code": 0, "seconds": 249, "tail": "done 248", "end": "2026-12-26 02:35:23"}
+{"env": "sf", "seed": 15, "ok": true, "code": 0, "seconds": 90, "tail": "done 89", "end": "2026-12-26 02:36:54"}
+{"env": "fl", "seed": 15, "ok": true, "code": 0, "seconds": 270, "tail": "done 269", "end": "2026-12-26 02:41:24"}
+{"env": "sf", "seed": 16, "ok": true, "code": 0, "seconds": 166, "tail": "done 166", "end": "2026-12-26 02:44:11"}
+{"env": "fl", "seed": 16, "ok": false, "code": 1, "seconds": 332, "tail": "AssertionError: (44, 25)", "end": "2026-12-26 02:49:43"}
+{"env": "sf", "seed": 17, "ok": true, "code": 0, "seconds": 183, "tail": "done 182", "end": "2026-12-26 02:52:46"}
+{"env": "fl", "seed": 17, "ok": false, "code": 1, "seconds": 378, "tail": "AssertionError: (32, 17)", "end": "2026-12-26 02:59:04"}
+{"env": "sf", "seed": 18, "ok": true, "code": 0, "seconds": 173, "tail": "done 172", "end": "2026-12-26 03:01:57"}
+{"env": "fl", "seed": 18, "ok": false, "code": 1, "seconds": 299, "tail": "AssertionError: (38, 25)", "end": "2026-12-26 03:06:56"}
+{"env": "sf", "seed": 19, "ok": true, "code": 0, "seconds": 178, "tail": "done 178", "end": "2026-12-26 03:09:54"}
+{"env": "fl", "seed": 19, "ok": true, "code": 0, "seconds": 132, "tail": "done 131", "end": "2026-12-26 03:12:07"}
+{"env": "sf", "seed": 20, "ok": false, "code": 1, "seconds": 153, "tail": "AssertionError: (33, 24)", "end": "2026-12-26 03:14:39"}
+{"env": "fl", "seed": 20, "ok": true, "code": 0, "seconds": 248, "tail": "done 247", "end": "2026-12-26 03:18:47"}
+{"env": "sf", "seed": 21, "ok": true, "code": 0, "seconds": 83, "tail": "done 82", "end": "2026-12-26 03:20:10"}
+{"env": "fl", "seed": 21, "ok": true, "code": 0, "seconds": 257, "tail": "done 256", "end": "2026-12-26 03:24:27"}
+{"env": "sf", "seed": 22, "ok": true, "code": 0, "seconds": 65, "tail": "done 64", "end": "2026-12-26 03:25:32"}
+{"env": "fl", "seed": 22, "ok": true, "code": 0, "seconds": 177, "tail": "done 177", "end": "2026-12-26 03:28:29"}
+{"env": "sf", "seed": 23, "ok": true, "code": 0, "seconds": 180, "tail": "done 179", "end": "2026-12-26 03:31:29"}
+{"env": "fl", "seed": 23, "ok": true, "code": 0, "seconds": 168, "tail": "done 167", "end": "2026-12-26 03:34:17"}
+{"env": "sf", "seed": 24, "ok": true, "code": 0, "seconds": 110, "tail": "done 109", "end": "2026-12-26 03:36:07"}
+{"env": "fl", "seed": 24, "ok": true, "code": 0, "seconds": 130, "tail": "done 129", "end": "2026-12-26 03:38:17"}
+{"env": "sf", "seed": 25, "ok": true, "code": 0, "seconds": 76, "tail": "done 75", "end": "2026-12-26 03:39:34"}
+{"env": "fl", "seed": 25, "ok": true, "code": 0, "seconds": 326, "tail": "done 325", "end": "2026-12-26 03:44:59"}
+{"env": "sf", "seed": 26, "ok": true, "code": 0, "seconds": 127, "tail": "done 126", "end": "2026-12-26 03:47:07"}
+{"env": "fl", "seed": 26, "ok": true, "code": 0, "seconds": 161, "tail": "done 160", "end": "2026-12-26 03:49:47"}
+{"env": "sf", "seed": 27, "ok": true, "code": 0, "seconds": 178, "tail": "done 177", "end": "2026-12-26 03:52:46"}
+{"env": "fl", "seed": 27, "ok": true, "code": 0, "seconds": 208, "tail": "done 208", "end": "2026-12-26 03:56:14"}
+{"env": "sf", "seed": 28, "ok": true, "code": 0, "seconds": 94, "tail": "done 93", "end": "2026-12-26 03:57:48"}
+{"env": "fl", "seed": 28, "ok": true, "code": 0, "seconds": 219, "tail": "done 218", "end": "2026-12-26 04:01:26"}
+{"env": "fl", "seed": 29, "ok": true, "code": 0, "seconds": 314, "tail": "done 313", "end": "2026-12-26 04:06:40"}
+{"env": "fl", "seed": 30, "ok": true, "code": 0, "seconds": 354, "tail": "done 354", "end": "2026-12-26 04:12:34"}
+{"env": "fl", "seed": 31, "ok": true, "code": 0, "seconds": 156, "tail": "done 155", "end": "2026-12-26 04:15:10"}

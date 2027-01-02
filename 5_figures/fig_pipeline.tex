@@ -1,0 +1,38 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{mathptmx}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+\definecolor{own}{RGB}{0,114,178}\definecolor{teach}{RGB}{200,90,20}\definecolor{harm}{RGB}{200,40,30}\definecolor{grey}{RGB}{110,110,110}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=2pt,minimum height=7.5mm},
+  sim/.style={box,fill=gray!12,text width=22mm},
+  tch/.style={box,fill=teach!12,draw=teach,text width=22mm},
+  stu/.style={box,fill=own!10,draw=own,text width=22mm},
+  arr/.style={-{Latex[length=1.6mm]},thick},
+  panel/.style={draw=grey!60,rounded corners=3pt},
+  ptitle/.style={font=\tiny\bfseries,anchor=west,fill=white,inner sep=1pt}]
+\draw[panel] (0,0) rectangle (92mm,-18mm);
+\draw[panel] (0,-22mm) rectangle (92mm,-36mm);
+\draw[panel] (0,-40mm) rectangle (92mm,-53mm);
+\node[ptitle] at (2mm,0) {(1) Teacher training in the simulator};
+\node[ptitle] at (2mm,-22mm) {(2) Distillation};
+\node[ptitle] at (2mm,-40mm) {(3) Operation at user or site $i$};
+\node[sim] (sim) at (13.5mm,-9.5mm) {Simulator state\\cell or ring};
+\node[sim] (eval) at (45mm,-9.5mm) {Try alternatives\\cell: 25 or 28 MCS, same draws\\edge: gradient\\through queues};
+\node[tch] (T) at (77mm,-9.5mm) {Teacher $T_g$\\cell: $B(a)-pN(a)$\\edge: $\textstyle\sum_j C_j$ over ring};
+\draw[arr] (sim) -- (eval); \draw[arr] (eval) -- (T);
+\node[sim] (loc) at (13.5mm,-29.5mm) {Local inputs $z_i$\\report, queues, neighbor loads};
+\node[stu] (S) at (77mm,-29.5mm) {Student $S_g$\\938 to 5040 parameters};
+\draw[arr] (loc) -- (S);
+\draw[arr,teach] (T.south) -- (S.north) node[pos=.4,left,text=teach,font=\tiny]{labels};
+\draw[arr,grey,dashed] (eval.south) -- ++(0,-6.2mm) -| ([xshift=-7mm]S.north) node[pos=.12,above,text=grey,font=\tiny]{no teacher};
+\node[sim,minimum height=6mm] (z) at (13.5mm,-47mm) {Local inputs $z_{it}$};
+\node[stu,minimum height=6mm] (Sd) at (45mm,-47mm) {Student $S_g$ alone};
+\node[box,text width=8mm,minimum height=6mm] (a) at (68mm,-47mm) {$a_{it}$};
+\draw[arr] (z) -- (Sd); \draw[arr] (Sd) -- (a);
+\draw[arr,harm,dashed] (a.east) -- ++(5mm,0);
+\node[text=harm,align=center,font=\tiny,text width=12mm] at (84.5mm,-47mm) {affects all users};
+\end{tikzpicture}
+\end{document}

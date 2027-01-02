@@ -1,0 +1,5 @@
+   learned system (obs=True), error on logged transitions: queue 0.0007 load 0.0006 cost 0.0021
+RES2 seed 19 G 3 wm_obs
+RES2 logged transitions     forwards >1% to a neighbor with queue>0: 23.145% of steps, queue>1: 14.5079% | true cost there 2.288, predicted 2.288 | elsewhere true 0.1493 predicted 0.1494 | share of total cost error from those steps -0.79
+RES2 its own teacher        forwards >1% to a neighbor with queue>0: 14.048% of steps, queue>1: 4.9906% | true cost there 2.187, predicted 0.380 | elsewhere true 0.4467 predicted 0.0264 | share of total cost error from those steps 0.41
+RES2 intervention teacher   forwards >1% to a neighbor with queue>0: 19.874% of steps, queue>1: 9.8083% | true cost there 1.256, predicted 0.794 | elsewhere true 0.0103 predicted 0.0124 | share of total cost error from those steps 1.02

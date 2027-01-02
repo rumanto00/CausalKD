@@ -1,0 +1,54 @@
+stage exec done (D=144 slots/day, E=8 sites, KAP=0.5, TAU=0.03); rings: donor XT=(200, 8, 40320), val XV=(24, 8, 40320) (0s)
+run_ops equivalence vs locked eval run(): max|diff|=0.00e+00 over 5x144 steps (PASS)
+frozen checkpoint s25 loaded: ['direct_total', 'kd_own', 'kd_total', 'teacher_own', 'teacher_total']
+buffer: 60 episodes x 36 kept steps x 48 rings x E=8 (train 54, heldout 6) 3s; queue_before slots: mean 0.044 max 36.361
+/home/rumanto/simulator/orchestration/causalkd_congestion_10seed_20261224/run_ablation.py:230: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  loss, terms = kd, dict(kd_loss=float(kd), flow_term=0.0, queue_term=0.0, total=float(kd))
+  baseline_kd it 0 {'kd_loss': 0.04644882306456566, 'flow_term': 0.0, 'queue_term': 0.0, 'total': 0.04644882306456566}
+  baseline_kd it 600 {'kd_loss': 0.00034174497704952955, 'flow_term': 0.0, 'queue_term': 0.0, 'total': 0.00034174497704952955}
+  baseline_kd it 1200 {'kd_loss': 0.0003378741967026144, 'flow_term': 0.0, 'queue_term': 0.0, 'total': 0.0003378741967026144}
+  baseline_kd it 1800 {'kd_loss': 0.00018168303358834237, 'flow_term': 0.0, 'queue_term': 0.0, 'total': 0.00018168303358834237}
+  baseline_kd it 2400 {'kd_loss': 0.0002708490064833313, 'flow_term': 0.0, 'queue_term': 0.0, 'total': 0.0002708490064833313}
+  baseline_kd it 3000 {'kd_loss': 0.00013760615547653288, 'flow_term': 0.0, 'queue_term': 0.0, 'total': 0.00013760615547653288}
+  baseline_kd it 3600 {'kd_loss': 0.00024196233425755054, 'flow_term': 0.0, 'queue_term': 0.0, 'total': 0.00024196233425755054}
+  baseline_kd it 4200 {'kd_loss': 0.00023951912589836866, 'flow_term': 0.0, 'queue_term': 0.0, 'total': 0.00023951912589836866}
+  baseline_kd it 4800 {'kd_loss': 0.00027452645008452237, 'flow_term': 0.0, 'queue_term': 0.0, 'total': 0.00027452645008452237}
+  baseline_kd it 5400 {'kd_loss': 0.00020177598344162107, 'flow_term': 0.0, 'queue_term': 0.0, 'total': 0.00020177598344162107}
+baseline_kd done, heldout gap {'heldout_kd_loss': 0.0002085679859078482, 'heldout_flow_mse': 0.0005847535148859606} (46s elapsed)
+  cong_full it 0 {'kd_loss': 0.04644882306456566, 'flow_term': 0.17381374537944794, 'queue_term': 0.13197799026966095, 'total': 0.35224056243896484}
+  cong_full it 600 {'kd_loss': 0.000740520132239908, 'flow_term': 0.0038033209275454283, 'queue_term': 0.05572928860783577, 'total': 0.06027312949299812}
+  cong_full it 1200 {'kd_loss': 0.0005985660245642066, 'flow_term': 0.0027208777610212564, 'queue_term': 0.05384301021695137, 'total': 0.05716245248913765}
+  cong_full it 1800 {'kd_loss': 0.0002702945494093001, 'flow_term': 0.0006832447834312916, 'queue_term': 0.00257894117385149, 'total': 0.0035324804484844208}
+  cong_full it 2400 {'kd_loss': 0.00038302247412502766, 'flow_term': 0.001672795508056879, 'queue_term': 0.00744761573150754, 'total': 0.009503433480858803}
+  cong_full it 3000 {'kd_loss': 0.00024656529421918094, 'flow_term': 0.0007184541900642216, 'queue_term': 0.005144850350916386, 'total': 0.006109870038926601}
+  cong_full it 3600 {'kd_loss': 0.0005102048744447529, 'flow_term': 0.0018376311054453254, 'queue_term': 0.013810605742037296, 'total': 0.016158441081643105}
+  cong_full it 4200 {'kd_loss': 0.0005834141047671437, 'flow_term': 0.00746960798278451, 'queue_term': 0.2344985455274582, 'total': 0.24255156517028809}
+  cong_full it 4800 {'kd_loss': 0.000782084884122014, 'flow_term': 0.005428984295576811, 'queue_term': 0.09623386710882187, 'total': 0.10244493931531906}
+  cong_full it 5400 {'kd_loss': 0.0006315087666735053, 'flow_term': 0.004454776644706726, 'queue_term': 0.23730944097042084, 'total': 0.24239572882652283}
+cong_full done, heldout gap {'heldout_kd_loss': 0.0003844015631102593, 'heldout_flow_mse': 0.0027511926400620723} (102s elapsed)
+s25 load 2.5 rule                 vs rule +0.0000 harmed   0 worst +0.000 | vs teacher +0.0000 | backlog 0.52 min, p95 site 0.48 min, worst-site p95 5.96, fwd 0.039
+s25 load 2.5 teacher_total_locked vs rule -0.0000 harmed   4 worst -0.361 | vs teacher +0.0000 | backlog 0.64 min, p95 site 0.17 min, worst-site p95 3.05, fwd 0.040
+s25 load 2.5 kd_total_locked      vs rule -0.0010 harmed   4 worst -0.584 | vs teacher -0.0010 | backlog 0.68 min, p95 site 0.17 min, worst-site p95 3.15, fwd 0.040
+s25 load 2.5 teacher_own_locked   vs rule +0.0015 harmed   0 worst -0.001 | vs teacher +0.0015 | backlog 0.46 min, p95 site 0.20 min, worst-site p95 3.47, fwd 0.050
+s25 load 2.5 kd_own_locked        vs rule +0.0013 harmed   1 worst -0.002 | vs teacher +0.0014 | backlog 0.47 min, p95 site 0.20 min, worst-site p95 3.48, fwd 0.050
+s25 load 2.5 direct_total_locked  vs rule -0.0095 harmed  95 worst -1.603 | vs teacher -0.0095 | backlog 1.02 min, p95 site 0.29 min, worst-site p95 3.86, fwd 0.081
+s25 load 2.5 baseline_kd          vs rule -0.0012 harmed   5 worst -0.583 | vs teacher -0.0011 | backlog 0.69 min, p95 site 0.17 min, worst-site p95 3.21, fwd 0.041
+s25 load 2.5 cong_full            vs rule +0.0005 harmed   4 worst -0.295 | vs teacher +0.0006 | backlog 0.59 min, p95 site 0.19 min, worst-site p95 3.32, fwd 0.041
+s25 load 3.0 rule                 vs rule +0.0000 harmed   0 worst +0.000 | vs teacher -0.0067 | backlog 2.29 min, p95 site 3.77 min, worst-site p95 52.48, fwd 0.065
+s25 load 3.0 teacher_total_locked vs rule +0.0067 harmed  12 worst -0.442 | vs teacher +0.0000 | backlog 2.48 min, p95 site 2.13 min, worst-site p95 35.30, fwd 0.070
+s25 load 3.0 kd_total_locked      vs rule -0.0212 harmed  12 worst -6.716 | vs teacher -0.0279 | backlog 3.62 min, p95 site 2.84 min, worst-site p95 42.99, fwd 0.071
+s25 load 3.0 teacher_own_locked   vs rule +0.0051 harmed  17 worst -0.011 | vs teacher -0.0015 | backlog 2.13 min, p95 site 2.61 min, worst-site p95 50.52, fwd 0.083
+s25 load 3.0 kd_own_locked        vs rule +0.0047 harmed  18 worst -0.012 | vs teacher -0.0020 | backlog 2.13 min, p95 site 2.65 min, worst-site p95 50.95, fwd 0.083
+s25 load 3.0 direct_total_locked  vs rule -0.0228 harmed 143 worst -5.076 | vs teacher -0.0295 | backlog 3.67 min, p95 site 3.23 min, worst-site p95 41.74, fwd 0.110
+s25 load 3.0 baseline_kd          vs rule +0.0005 harmed  12 worst -1.498 | vs teacher -0.0062 | backlog 2.78 min, p95 site 2.13 min, worst-site p95 33.39, fwd 0.071
+s25 load 3.0 cong_full            vs rule +0.0068 harmed   4 worst -0.414 | vs teacher +0.0002 | backlog 2.41 min, p95 site 2.22 min, worst-site p95 36.33, fwd 0.071
+s25 load 3.5 rule                 vs rule +0.0000 harmed   0 worst +0.000 | vs teacher -0.0194 | backlog 6.12 min, p95 site 25.08 min, worst-site p95 362.10, fwd 0.089
+s25 load 3.5 teacher_total_locked vs rule +0.0194 harmed  42 worst -1.590 | vs teacher +0.0000 | backlog 6.83 min, p95 site 17.73 min, worst-site p95 246.59, fwd 0.113
+s25 load 3.5 kd_total_locked      vs rule -0.1286 harmed  50 worst -33.381 | vs teacher -0.1481 | backlog 12.73 min, p95 site 47.61 min, worst-site p95 1423.22, fwd 0.116
+s25 load 3.5 teacher_own_locked   vs rule +0.0116 harmed  40 worst -0.025 | vs teacher -0.0078 | backlog 5.77 min, p95 site 22.78 min, worst-site p95 369.52, fwd 0.124
+s25 load 3.5 kd_own_locked        vs rule +0.0097 harmed  50 worst -0.139 | vs teacher -0.0097 | backlog 5.79 min, p95 site 23.11 min, worst-site p95 375.65, fwd 0.125
+s25 load 3.5 direct_total_locked  vs rule -0.0914 harmed 151 worst -21.612 | vs teacher -0.1108 | backlog 11.31 min, p95 site 34.18 min, worst-site p95 767.95, fwd 0.150
+s25 load 3.5 baseline_kd          vs rule -0.0097 harmed  44 worst -7.039 | vs teacher -0.0292 | backlog 8.12 min, p95 site 19.00 min, worst-site p95 297.03, fwd 0.115
+s25 load 3.5 cong_full            vs rule +0.0199 harmed  21 worst -1.450 | vs teacher +0.0004 | backlog 6.60 min, p95 site 18.02 min, worst-site p95 260.42, fwd 0.113
+WROTE /home/rumanto/simulator/orchestration/causalkd_congestion_10seed_20261224/out/ablation_test_s25.json (310s total)

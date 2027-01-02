@@ -1,0 +1,100 @@
+CHECK cell_teacher.bin params 19993 maxerr 1.19e-07 max 3.86e-01 MATCH
+TIME cell_teacher.bin batch 1 median_ns 819 p99_ns 938 clock_ns 14
+TIME cell_teacher.bin batch 8 median_ns 6318 p99_ns 7230 clock_ns 14
+TIME cell_teacher.bin batch 64 median_ns 49582 p99_ns 60702 clock_ns 14
+TIME cell_teacher.bin batch 512 median_ns 403524 p99_ns 470154 clock_ns 14
+CHECK cell_student.bin params 729 maxerr 8.94e-08 max 4.73e-01 MATCH
+TIME cell_student.bin batch 1 median_ns 94 p99_ns 104 clock_ns 14
+TIME cell_student.bin batch 8 median_ns 553 p99_ns 581 clock_ns 14
+TIME cell_student.bin batch 64 median_ns 3591 p99_ns 4216 clock_ns 14
+TIME cell_student.bin batch 512 median_ns 29290 p99_ns 36070 clock_ns 14
+CHECK edge_teacher.bin params 18306 maxerr 3.34e-06 max 9.62e+00 MATCH
+TIME edge_teacher.bin batch 1 median_ns 813 p99_ns 896 clock_ns 14
+TIME edge_teacher.bin batch 8 median_ns 6180 p99_ns 7178 clock_ns 14
+TIME edge_teacher.bin batch 64 median_ns 49036 p99_ns 59396 clock_ns 14
+TIME edge_teacher.bin batch 512 median_ns 385115 p99_ns 467659 clock_ns 14
+CHECK edge_student.bin params 938 maxerr 1.91e-06 max 7.93e+00 MATCH
+TIME edge_student.bin batch 1 median_ns 127 p99_ns 138 clock_ns 15
+TIME edge_student.bin batch 8 median_ns 585 p99_ns 604 clock_ns 15
+TIME edge_student.bin batch 64 median_ns 4345 p99_ns 5102 clock_ns 15
+TIME edge_student.bin batch 512 median_ns 34214 p99_ns 41291 clock_ns 15
+CHECK cell_teacher.bin params 19993 maxerr 1.19e-07 max 3.86e-01 MATCH
+TIME cell_teacher.bin batch 1 median_ns 793 p99_ns 887 clock_ns 14
+TIME cell_teacher.bin batch 8 median_ns 6123 p99_ns 7266 clock_ns 14
+TIME cell_teacher.bin batch 64 median_ns 49688 p99_ns 60376 clock_ns 14
+TIME cell_teacher.bin batch 512 median_ns 403716 p99_ns 517989 clock_ns 14
+CHECK cell_student.bin params 729 maxerr 8.94e-08 max 4.73e-01 MATCH
+TIME cell_student.bin batch 1 median_ns 92 p99_ns 102 clock_ns 14
+TIME cell_student.bin batch 8 median_ns 538 p99_ns 567 clock_ns 14
+TIME cell_student.bin batch 64 median_ns 3618 p99_ns 4141 clock_ns 14
+TIME cell_student.bin batch 512 median_ns 29510 p99_ns 36841 clock_ns 14
+CHECK edge_teacher.bin params 18306 maxerr 3.34e-06 max 9.62e+00 MATCH
+TIME edge_teacher.bin batch 1 median_ns 817 p99_ns 860 clock_ns 14
+TIME edge_teacher.bin batch 8 median_ns 5988 p99_ns 7155 clock_ns 14
+TIME edge_teacher.bin batch 64 median_ns 48929 p99_ns 58791 clock_ns 14
+TIME edge_teacher.bin batch 512 median_ns 388405 p99_ns 476665 clock_ns 14
+CHECK edge_student.bin params 938 maxerr 1.91e-06 max 7.93e+00 MATCH
+TIME edge_student.bin batch 1 median_ns 127 p99_ns 138 clock_ns 14
+TIME edge_student.bin batch 8 median_ns 564 p99_ns 599 clock_ns 14
+TIME edge_student.bin batch 64 median_ns 4230 p99_ns 4523 clock_ns 14
+TIME edge_student.bin batch 512 median_ns 34115 p99_ns 43385 clock_ns 14
+CHECK cell_teacher.bin params 19993 maxerr 1.19e-07 max 3.86e-01 MATCH
+TIME cell_teacher.bin batch 1 median_ns 793 p99_ns 842 clock_ns 14
+TIME cell_teacher.bin batch 8 median_ns 6278 p99_ns 7241 clock_ns 14
+TIME cell_teacher.bin batch 64 median_ns 49400 p99_ns 60574 clock_ns 14
+TIME cell_teacher.bin batch 512 median_ns 413797 p99_ns 548757 clock_ns 14
+CHECK cell_student.bin params 729 maxerr 8.94e-08 max 4.73e-01 MATCH
+TIME cell_student.bin batch 1 median_ns 92 p99_ns 104 clock_ns 14
+TIME cell_student.bin batch 8 median_ns 560 p99_ns 581 clock_ns 14
+TIME cell_student.bin batch 64 median_ns 3739 p99_ns 4202 clock_ns 14
+TIME cell_student.bin batch 512 median_ns 29621 p99_ns 36580 clock_ns 14
+CHECK edge_teacher.bin params 18306 maxerr 3.34e-06 max 9.62e+00 MATCH
+TIME edge_teacher.bin batch 1 median_ns 836 p99_ns 955 clock_ns 14
+TIME edge_teacher.bin batch 8 median_ns 6029 p99_ns 7070 clock_ns 14
+TIME edge_teacher.bin batch 64 median_ns 49158 p99_ns 60854 clock_ns 14
+TIME edge_teacher.bin batch 512 median_ns 388710 p99_ns 484614 clock_ns 14
+CHECK edge_student.bin params 938 maxerr 1.91e-06 max 7.93e+00 MATCH
+TIME edge_student.bin batch 1 median_ns 127 p99_ns 139 clock_ns 14
+TIME edge_student.bin batch 8 median_ns 588 p99_ns 612 clock_ns 14
+TIME edge_student.bin batch 64 median_ns 4393 p99_ns 5039 clock_ns 14
+TIME edge_student.bin batch 512 median_ns 35285 p99_ns 52455 clock_ns 14
+CHECK cell_teacher.bin params 19993 maxerr 1.19e-07 max 3.86e-01 MATCH
+TIME cell_teacher.bin batch 1 median_ns 819 p99_ns 937 clock_ns 14
+TIME cell_teacher.bin batch 8 median_ns 6320 p99_ns 7204 clock_ns 14
+TIME cell_teacher.bin batch 64 median_ns 51127 p99_ns 67008 clock_ns 14
+TIME cell_teacher.bin batch 512 median_ns 407551 p99_ns 502909 clock_ns 14
+CHECK cell_student.bin params 729 maxerr 8.94e-08 max 4.73e-01 MATCH
+TIME cell_student.bin batch 1 median_ns 91 p99_ns 100 clock_ns 14
+TIME cell_student.bin batch 8 median_ns 538 p99_ns 571 clock_ns 14
+TIME cell_student.bin batch 64 median_ns 3609 p99_ns 3848 clock_ns 14
+TIME cell_student.bin batch 512 median_ns 29293 p99_ns 37820 clock_ns 14
+CHECK edge_teacher.bin params 18306 maxerr 3.34e-06 max 9.62e+00 MATCH
+TIME edge_teacher.bin batch 1 median_ns 806 p99_ns 854 clock_ns 14
+TIME edge_teacher.bin batch 8 median_ns 6151 p99_ns 7689 clock_ns 14
+TIME edge_teacher.bin batch 64 median_ns 47405 p99_ns 59308 clock_ns 14
+TIME edge_teacher.bin batch 512 median_ns 394010 p99_ns 491239 clock_ns 14
+CHECK edge_student.bin params 938 maxerr 1.91e-06 max 7.93e+00 MATCH
+TIME edge_student.bin batch 1 median_ns 127 p99_ns 139 clock_ns 14
+TIME edge_student.bin batch 8 median_ns 582 p99_ns 665 clock_ns 14
+TIME edge_student.bin batch 64 median_ns 4403 p99_ns 4959 clock_ns 14
+TIME edge_student.bin batch 512 median_ns 35423 p99_ns 42193 clock_ns 14
+CHECK cell_teacher.bin params 19993 maxerr 1.19e-07 max 3.86e-01 MATCH
+TIME cell_teacher.bin batch 1 median_ns 789 p99_ns 837 clock_ns 14
+TIME cell_teacher.bin batch 8 median_ns 6110 p99_ns 7155 clock_ns 14
+TIME cell_teacher.bin batch 64 median_ns 50987 p99_ns 64844 clock_ns 14
+TIME cell_teacher.bin batch 512 median_ns 413540 p99_ns 519257 clock_ns 14
+CHECK cell_student.bin params 729 maxerr 8.94e-08 max 4.73e-01 MATCH
+TIME cell_student.bin batch 1 median_ns 92 p99_ns 131 clock_ns 14
+TIME cell_student.bin batch 8 median_ns 563 p99_ns 586 clock_ns 14
+TIME cell_student.bin batch 64 median_ns 3718 p99_ns 4003 clock_ns 14
+TIME cell_student.bin batch 512 median_ns 29314 p99_ns 37450 clock_ns 14
+CHECK edge_teacher.bin params 18306 maxerr 3.34e-06 max 9.62e+00 MATCH
+TIME edge_teacher.bin batch 1 median_ns 832 p99_ns 855 clock_ns 14
+TIME edge_teacher.bin batch 8 median_ns 6160 p99_ns 7173 clock_ns 14
+TIME edge_teacher.bin batch 64 median_ns 49145 p99_ns 59119 clock_ns 14
+TIME edge_teacher.bin batch 512 median_ns 392262 p99_ns 478826 clock_ns 14
+CHECK edge_student.bin params 938 maxerr 1.91e-06 max 7.93e+00 MATCH
+TIME edge_student.bin batch 1 median_ns 126 p99_ns 137 clock_ns 14
+TIME edge_student.bin batch 8 median_ns 565 p99_ns 604 clock_ns 14
+TIME edge_student.bin batch 64 median_ns 4284 p99_ns 4598 clock_ns 14
+TIME edge_student.bin batch 512 median_ns 34021 p99_ns 44054 clock_ns 14
